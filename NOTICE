@@ -1,0 +1,11 @@
+MoonICAP - original MoonBit implementation by TangShiJi, 2026.
+Code: Apache License 2.0 (LICENSE).
+
+Design reference: RFC 3507, Internet Content Adaptation Protocol (ICAP).
+https://www.rfc-editor.org/rfc/rfc3507.html
+No existing ICAP implementation is ported or copied.
+
+c-icap is used as an independently installed, external interoperability test
+service. Its implementation is not copied, linked or included in this package.
+Its own upstream and distribution-package copyright/license terms apply.
+The Python test host uses the Python standard library only.
