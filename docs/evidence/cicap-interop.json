@@ -1,0 +1,72 @@
+{
+  "server": "independent c-icap echo",
+  "uri": "icap://127.0.0.1:1344/echo",
+  "cases": 9,
+  "results": [
+    {
+      "case": "independent OPTIONS negotiation",
+      "result": {
+        "status": "200",
+        "body": "",
+        "consumed": "311",
+        "capability": "RESPMOD,REQMOD"
+      }
+    },
+    {
+      "case": "REQMOD",
+      "preview": null,
+      "continued": false,
+      "status": 200,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "REQMOD",
+      "preview": 0,
+      "continued": true,
+      "status": 200,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "REQMOD",
+      "preview": 3,
+      "continued": true,
+      "status": 200,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "REQMOD",
+      "preview": 1031,
+      "continued": false,
+      "status": 204,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "RESPMOD",
+      "preview": null,
+      "continued": false,
+      "status": 200,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "RESPMOD",
+      "preview": 0,
+      "continued": true,
+      "status": 200,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "RESPMOD",
+      "preview": 3,
+      "continued": true,
+      "status": 200,
+      "binary_bytes": 1031
+    },
+    {
+      "case": "RESPMOD",
+      "preview": 1031,
+      "continued": false,
+      "status": 204,
+      "binary_bytes": 1031
+    }
+  ]
+}

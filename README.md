@@ -61,7 +61,7 @@ moon run --target native examples/service_options
 
 24 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
 
-[兼容与资源边界](docs/COMPATIBILITY.md)、[九项验收](docs/ACCEPTANCE.md)、[性能基线](docs/BENCHMARKS.md)、[发布证据](docs/RELEASE_EVIDENCE.md)。安装成功必须由公开包和不检出源码的消费者共同验证。
+[兼容与资源边界](docs/COMPATIBILITY.md)、[九项验收](docs/ACCEPTANCE.md)、[性能基线](docs/BENCHMARKS.md)、[发布证据](https://github.com/TangShiJi/moonicap/blob/main/docs/RELEASE_EVIDENCE.md)。安装成功必须由公开包和不检出源码的消费者共同验证。
 
 ## 原创与许可
 
