@@ -10,7 +10,7 @@ test "OPTIONS capabilities enforce methods tag policy and expiry" {
     ("Allow", "204"),
   ])
   let caps = capabilities(response).unwrap()
-  assert_eq(caps.verb, Respmod)
+  assert_eq(caps.methods, [Respmod])
   assert_eq(caps.preview, Some(1024))
   assert_true(caps.allow_204)
   assert_eq(caps.transfer_mode("png"), "ignore")

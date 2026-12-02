@@ -114,6 +114,11 @@ pub fn ClientSession::start(
     body_kind=self.original.body_kind,
     body~,
     ieof~,
+    trailers=if self.preview_size is Some(_) && !self.preview_finished {
+      []
+    } else {
+      self.original.trailers
+    },
   )
   match encode(request, bounds=self.decoder.bounds) {
     Ok(bytes) => {
@@ -146,7 +151,7 @@ fn ClientSession::handle(
       return Err(Malformed("100 Continue outside unfinished preview", 0))
     }
     self.phase = FinalWait
-    match encode_chunks(self.remaining) {
+    match encode_chunks(self.remaining, trailers=self.original.trailers) {
       Ok(wire) => {
         self.remaining = b""
         return Ok(Send(wire))
@@ -185,6 +190,12 @@ fn ClientSession::handle(
     return Err(Malformed("invalid OPTIONS response layout", 0))
   }
   self.remaining = b""
+  if self.verb == Options && status == 200 {
+    match capabilities(response) {
+      Ok(_) => ()
+      Err(e) => return Err(e)
+    }
+  }
   self.phase = Done
   if status == 204 {
     Ok(Unchanged)

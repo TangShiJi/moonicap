@@ -14,7 +14,7 @@ pub fn parse_uri(uri : String) -> Result[ServiceUri, ProtocolError] {
   }
   let chars = uri.to_array()
   for c in chars {
-    if c.to_int() <= 32 || c == '#' {
+    if c.to_int() <= 32 || c.to_int() > 126 || c == '#' {
       return Err(Malformed("invalid URI character", 0))
     }
   }

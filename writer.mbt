@@ -10,6 +10,14 @@ pub fn validate_message(value : Message) -> Result[Unit, ProtocolError] {
       return invalid("invalid header")
     }
   }
+  for name in ["Host", "Preview", "Encapsulated", "ISTag"] {
+    if value.headers
+      .filter(pair => pair.0.to_lower() == name.to_lower())
+      .length() >
+      1 {
+      return invalid("duplicate " + name)
+    }
+  }
   if value.body_kind == NoBody &&
     (!value.body.is_empty() || value.ieof || !value.trailers.is_empty()) {
     return invalid("null-body cannot carry body data")
@@ -17,7 +25,8 @@ pub fn validate_message(value : Message) -> Result[Unit, ProtocolError] {
   if value.ieof && header(value.headers, "Preview") is None {
     return invalid("ieof requires Preview")
   }
-  if header(value.headers, "Preview") is Some(raw_preview) {
+  if value.start is Request(Reqmod | Respmod, _) &&
+    header(value.headers, "Preview") is Some(raw_preview) {
     let preview = match decimal(raw_preview) {
       Some(n) => n
       None => return invalid("invalid Preview")

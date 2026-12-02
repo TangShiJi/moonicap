@@ -103,7 +103,7 @@ fn main {
       } else {
         None
       }
-      let session = @icap.new_session(request, preview~).unwrap()
+      let session = @icap.new_session(request, preview~, allow_204=false).unwrap()
       emit(session.start())
     }
     "decode" if args.length() == 3 =>
@@ -118,7 +118,11 @@ fn main {
           println("consumed=" + result.consumed.to_string())
           if @icap.header(result.message.headers, "Methods") is Some(_) {
             match @icap.capabilities(result.message) {
-              Ok(caps) => println("capability=" + @icap.method_name(caps.verb))
+              Ok(caps) =>
+                println(
+                  "capability=" +
+                  caps.methods.map(m => @icap.method_name(m)).join(","),
+                )
               Err(e) => fail(e)
             }
           }

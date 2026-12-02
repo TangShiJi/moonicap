@@ -1,6 +1,6 @@
 ///|
 pub(all) struct Capabilities {
-  verb : Method
+  methods : Array[Method]
   istag : String
   preview : Int32?
   max_connections : Int32?
@@ -33,13 +33,20 @@ pub fn capabilities(response : Message) -> Result[Capabilities, ProtocolError] {
     return Err(Malformed("invalid OPTIONS layout", 0))
   }
   let verbs = list_header(response.headers, "Methods")
-  if verbs.length() != 1 {
-    return Err(Malformed("service must advertise one adaptation method", 0))
+  if verbs.is_empty() {
+    return Err(Malformed("missing Methods", 0))
   }
-  let verb = match parse_method(verbs[0]) {
-    Some(Reqmod) => Reqmod
-    Some(Respmod) => Respmod
-    _ => return Err(Malformed("Methods must be REQMOD or RESPMOD", 0))
+  let methods : Array[Method] = []
+  for name in verbs {
+    let verb = match parse_method(name) {
+      Some(Reqmod) => Reqmod
+      Some(Respmod) => Respmod
+      _ => return Err(Malformed("Methods must list adaptation methods", 0))
+    }
+    if methods.contains(verb) {
+      return Err(Malformed("duplicate method", 0))
+    }
+    methods.push(verb)
   }
   let istag = match header(response.headers, "ISTag") {
     Some(tag) if tag.has_prefix("\"") &&
@@ -82,7 +89,7 @@ pub fn capabilities(response : Message) -> Result[Capabilities, ProtocolError] {
     return Err(Malformed("transfer policy needs exactly one wildcard", 0))
   }
   Ok({
-    verb,
+    methods,
     istag,
     preview: numeric[0],
     max_connections: numeric[1],

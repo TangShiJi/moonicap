@@ -233,7 +233,13 @@ fn Reader::http_headers(
   }
   let value = self.take(length)
   let nested : Reader = { data: value, pos: 0, bounds: self.bounds, }
-  let line = nested.line()
+  let line = nested.line() catch {
+    WireError(Incomplete) => {
+      self.fail("HTTP section ends before start line CRLF")
+      ""
+    }
+    WireError(e) => raise WireError(e)
+  }
   if response {
     if !line.has_prefix("HTTP/") {
       self.fail("expected HTTP response headers")
@@ -241,7 +247,21 @@ fn Reader::http_headers(
   } else if !line.contains(" HTTP/") {
     self.fail("expected HTTP request headers")
   }
-  ignore(nested.fields())
+  let fields = nested.fields() catch {
+    WireError(Incomplete) => {
+      self.fail("HTTP section ends before blank line")
+      []
+    }
+    WireError(e) => raise WireError(e)
+  }
+  for (name, _) in fields {
+    if [
+        "connection", "keep-alive", "proxy-connection", "transfer-encoding", "te",
+        "trailer", "upgrade", "proxy-authenticate", "proxy-authorization",
+      ].contains(name.to_lower()) {
+      self.fail("hop-by-hop or proxy credentials in encapsulated HTTP headers")
+    }
+  }
   if nested.pos != value.length() {
     self.fail("encapsulation offset does not match HTTP header end")
   }
@@ -325,6 +345,9 @@ fn Reader::read_message(self : Reader) -> Decoded raise WireError {
     }
     match kind {
       "req-hdr" | "res-hdr" => {
+        if kind == "req-hdr" && response_headers is Some(_) {
+          self.fail("request headers must precede response headers")
+        }
         if i + 1 == sections.length() {
           self.fail("headers require a terminal body section")
         }

@@ -27,3 +27,17 @@ jobs:
           sudo apt-get install -y c-icap
           c-icap -V
           dpkg -L c-icap | grep -E 'echo|conf|\.so'
+      - name: Real c-icap interoperability
+        run: |
+          sudo systemctl stop c-icap || true
+          sudo c-icap -N -d 3 > _build/c-icap.log 2>&1 &
+          CLI=$(find _build/native/release/build/cmd/main -type f -executable -name '*.exe' | head -1)
+          python scripts/interop_cicap.py --cli "$CLI"
+      - name: Upload independent results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-cicap
+          path: |
+            _build/cicap-interop.json
+            _build/c-icap.log

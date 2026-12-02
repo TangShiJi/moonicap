@@ -64,7 +64,7 @@ pub fn BodyKind::not_equal(Self, Self) -> Bool
 pub fn BodyKind::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Capabilities {
-  verb : Method
+  methods : Array[Method]
   istag : String
   preview : Int32?
   max_connections : Int32?

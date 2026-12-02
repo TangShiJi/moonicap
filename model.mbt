@@ -121,7 +121,8 @@ fn safe_value(value : String) -> Bool {
     if c == '\r' ||
       c == '\n' ||
       (c.to_int() < 32 && c != '\t') ||
-      c.to_int() == 127 {
+      c.to_int() == 127 ||
+      c.to_int() > 255 {
       return false
     }
   }
@@ -149,16 +150,20 @@ fn decimal(value : String) -> Int32? {
 
 ///|
 fn raw(value : String) -> Bytes {
-  @utf8.encode(value[:])
+  let output : Array[Byte] = []
+  for c in value.to_array() {
+    output.push(c.to_int().to_byte())
+  }
+  Bytes::from_array(output)
 }
 
 ///|
 fn text(value : Bytes) -> String? {
-  try @utf8.decode(value[:]) catch {
-    _ => None
-  } noraise {
-    s => Some(s)
+  let output : Array[Char] = []
+  for b in value {
+    output.push(b.to_char())
   }
+  Some(String::from_array(output))
 }
 
 ///|
