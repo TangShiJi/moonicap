@@ -144,7 +144,13 @@ fn Reader::chunks(
   let output : Array[Byte] = []
   while true {
     let line = self.line()
-    let parts = line.split(";").map(s => s.to_owned()).to_array()
+    let parts = match chunk_parts(line) {
+      Some(items) => items
+      None => {
+        self.fail("unterminated quoted chunk extension")
+        []
+      }
+    }
     let count = match hexadecimal(parts[0]) {
       Some(n) => n
       None => {
@@ -157,7 +163,7 @@ fn Reader::chunks(
       let ext = parts[i].trim().to_owned()
       if ext == "ieof" {
         ieof = true
-      } else if ext.is_empty() || !safe_value(ext) {
+      } else if !valid_extension(ext) {
         self.fail("invalid chunk extension")
       }
     }

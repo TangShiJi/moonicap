@@ -14,6 +14,8 @@ pub fn encode(Message, bounds? : Limits, chunk_size? : Int32) -> Result[Bytes, P
 
 pub fn encode_chunks(Bytes, chunk_size? : Int32, ieof? : Bool, trailers? : Array[(String, String)]) -> Result[Bytes, ProtocolError]
 
+pub fn exchange(Message, () -> Result[Bytes, ProtocolError], (Bytes) -> Result[Unit, ProtocolError], preview? : Int32?, allow_204? : Bool, bounds? : Limits, max_reads? : Int32) -> Result[Action, ProtocolError]
+
 pub fn header(Array[(String, String)], String) -> String?
 
 pub fn limits(max_head? : Int32, max_body? : Int32, max_headers? : Int32, max_chunk? : Int32) -> Limits
