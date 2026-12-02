@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn capabilities(Message) -> Result[Capabilities, ProtocolError]
+
 pub fn decode(Bytes, bounds? : Limits) -> Result[Decoded, ProtocolError]
 
 pub fn encode(Message, bounds? : Limits, chunk_size? : Int32) -> Result[Bytes, ProtocolError]
@@ -20,13 +22,36 @@ pub fn message(StartLine, body_kind? : BodyKind, body? : Bytes, headers? : Array
 
 pub fn method_name(Method) -> String
 
+pub fn new_decoder(bounds? : Limits) -> Decoder
+
+pub fn new_session(Message, preview? : Int32?, allow_204? : Bool, bounds? : Limits) -> Result[ClientSession, ProtocolError]
+
 pub fn parse_uri(String) -> Result[ServiceUri, ProtocolError]
+
+pub fn prepare_http(String, Array[(String, String)]) -> Result[AdaptationHeaders, ProtocolError]
 
 pub fn validate_message(Message) -> Result[Unit, ProtocolError]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Action {
+  NeedInput
+  Send(Bytes)
+  Unchanged
+  Adapted(Message)
+  Rejected(Int32, String)
+}
+pub fn Action::equal(Self, Self) -> Bool
+pub fn Action::not_equal(Self, Self) -> Bool
+pub fn Action::to_repr(Self) -> @debug.Repr
+
+pub(all) struct AdaptationHeaders {
+  http : Bytes
+  forwarded : Array[(String, String)]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum BodyKind {
   NoBody
@@ -38,6 +63,35 @@ pub fn BodyKind::equal(Self, Self) -> Bool
 pub fn BodyKind::not_equal(Self, Self) -> Bool
 pub fn BodyKind::to_repr(Self) -> @debug.Repr
 
+pub(all) struct Capabilities {
+  verb : Method
+  istag : String
+  preview : Int32?
+  max_connections : Int32?
+  ttl : Int32?
+  allow_204 : Bool
+  transfer_preview : Array[String]
+  transfer_ignore : Array[String]
+  transfer_complete : Array[String]
+}
+pub fn Capabilities::expired(Self, Int64, Int64) -> Bool
+pub fn Capabilities::transfer_mode(Self, String) -> String
+
+pub struct ClientSession {
+  mut phase : Phase
+  verb : Method
+  original : Message
+  preview_size : Int32?
+  allow_204 : Bool
+  mut remaining : Bytes
+  mut preview_finished : Bool
+  decoder : Decoder
+}
+pub fn ClientSession::finish(Self) -> Result[Unit, ProtocolError]
+pub fn ClientSession::phase(Self) -> Phase
+pub fn ClientSession::receive(Self, Bytes) -> Result[Array[Action], ProtocolError]
+pub fn ClientSession::start(Self) -> Result[Bytes, ProtocolError]
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Decoded {
   message : Message
@@ -46,6 +100,15 @@ pub(all) struct Decoded {
 pub fn Decoded::equal(Self, Self) -> Bool
 pub fn Decoded::not_equal(Self, Self) -> Bool
 pub fn Decoded::to_repr(Self) -> @debug.Repr
+
+pub struct Decoder {
+  mut buffer : Bytes
+  bounds : Limits
+  mut failed : Bool
+}
+pub fn Decoder::finish(Self) -> Result[Unit, ProtocolError]
+pub fn Decoder::pending_bytes(Self) -> Int32
+pub fn Decoder::push(Self, Bytes) -> Result[Array[Message], ProtocolError]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Limits {
@@ -82,6 +145,18 @@ pub(all) enum Method {
 pub fn Method::equal(Self, Self) -> Bool
 pub fn Method::not_equal(Self, Self) -> Bool
 pub fn Method::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Phase {
+  Ready
+  PreviewWait
+  FinalWait
+  Done
+  Broken
+}
+pub fn Phase::equal(Self, Self) -> Bool
+pub fn Phase::not_equal(Self, Self) -> Bool
+pub fn Phase::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ProtocolError {

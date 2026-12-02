@@ -1,5 +1,7 @@
-// import {
-//   "TangShiJi/moonicap" @lib,
-// }
+import {
+  "TangShiJi/moonicap" @icap,
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/base64",
+}
 
 pkgtype(kind: "executable")
