@@ -1,0 +1,118 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "TangShiJi/moonicap"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn decode(Bytes, bounds? : Limits) -> Result[Decoded, ProtocolError]
+
+pub fn encode(Message, bounds? : Limits, chunk_size? : Int32) -> Result[Bytes, ProtocolError]
+
+pub fn encode_chunks(Bytes, chunk_size? : Int32, ieof? : Bool, trailers? : Array[(String, String)]) -> Result[Bytes, ProtocolError]
+
+pub fn header(Array[(String, String)], String) -> String?
+
+pub fn limits(max_head? : Int32, max_body? : Int32, max_headers? : Int32, max_chunk? : Int32) -> Limits
+
+pub fn message(StartLine, body_kind? : BodyKind, body? : Bytes, headers? : Array[(String, String)], request_headers? : Bytes?, response_headers? : Bytes?, ieof? : Bool, trailers? : Array[(String, String)]) -> Message
+
+pub fn method_name(Method) -> String
+
+pub fn parse_uri(String) -> Result[ServiceUri, ProtocolError]
+
+pub fn validate_message(Message) -> Result[Unit, ProtocolError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BodyKind {
+  NoBody
+  RequestBody
+  ResponseBody
+  OptionsBody
+}
+pub fn BodyKind::equal(Self, Self) -> Bool
+pub fn BodyKind::not_equal(Self, Self) -> Bool
+pub fn BodyKind::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Decoded {
+  message : Message
+  consumed : Int32
+}
+pub fn Decoded::equal(Self, Self) -> Bool
+pub fn Decoded::not_equal(Self, Self) -> Bool
+pub fn Decoded::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_head : Int32
+  max_body : Int32
+  max_headers : Int32
+  max_chunk : Int32
+}
+pub fn Limits::equal(Self, Self) -> Bool
+pub fn Limits::not_equal(Self, Self) -> Bool
+pub fn Limits::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Message {
+  start : StartLine
+  headers : Array[(String, String)]
+  request_headers : Bytes?
+  response_headers : Bytes?
+  body_kind : BodyKind
+  body : Bytes
+  ieof : Bool
+  trailers : Array[(String, String)]
+}
+pub fn Message::equal(Self, Self) -> Bool
+pub fn Message::not_equal(Self, Self) -> Bool
+pub fn Message::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Method {
+  Options
+  Reqmod
+  Respmod
+}
+pub fn Method::equal(Self, Self) -> Bool
+pub fn Method::not_equal(Self, Self) -> Bool
+pub fn Method::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProtocolError {
+  Incomplete
+  Malformed(String, Int32)
+  LimitExceeded(String)
+}
+pub fn ProtocolError::equal(Self, Self) -> Bool
+pub fn ProtocolError::not_equal(Self, Self) -> Bool
+pub fn ProtocolError::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ServiceUri {
+  authority : String
+  host : String
+  port : Int32
+  resource : String
+}
+pub fn ServiceUri::equal(Self, Self) -> Bool
+pub fn ServiceUri::not_equal(Self, Self) -> Bool
+pub fn ServiceUri::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StartLine {
+  Request(Method, String)
+  Response(Int32, String)
+}
+pub fn StartLine::equal(Self, Self) -> Bool
+pub fn StartLine::not_equal(Self, Self) -> Bool
+pub fn StartLine::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

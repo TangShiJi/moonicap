@@ -1,0 +1,5 @@
+// import {
+//   "TangShiJi/moonicap" @lib,
+// }
+
+pkgtype(kind: "executable")
