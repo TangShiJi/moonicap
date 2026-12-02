@@ -75,7 +75,7 @@ test "absolute ICAP URI validates ports IPv6 and injection" {
   for
     uri in [
       "http://a/b", "icap:///b", "icap://a:0/b", "icap://a:65536/b", "icap://a/b\r\nHost: evil",
-      "icap://a@b/c",
+      "icap://a@b/c", "icap://a/%zz", "icap://a/b\\c",
     ] {
     assert_true(parse_uri(uri) is Err(_))
   }

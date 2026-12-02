@@ -13,6 +13,20 @@ pub fn parse_uri(uri : String) -> Result[ServiceUri, ProtocolError] {
     return Err(Malformed("expected icap:// URI", 0))
   }
   let chars = uri.to_array()
+  for i = 0; i < chars.length(); i = i + 1 {
+    let c = chars[i]
+    if c == '%' {
+      if i + 2 >= chars.length() ||
+        hexadecimal(String::from_array(chars[i + 1:i + 3].to_owned())) is None {
+        return Err(Malformed("malformed URI escape", i))
+      }
+    } else if !(c >= 'a' && c <= 'z') &&
+      !(c >= 'A' && c <= 'Z') &&
+      !(c >= '0' && c <= '9') &&
+      !";/?:@&=+$,-_.!~*'()[]".contains(c.to_string()) {
+      return Err(Malformed("character must be URI-escaped", i))
+    }
+  }
   for c in chars {
     if c.to_int() <= 32 || c.to_int() > 126 || c == '#' {
       return Err(Malformed("invalid URI character", 0))
@@ -20,7 +34,7 @@ pub fn parse_uri(uri : String) -> Result[ServiceUri, ProtocolError] {
   }
   let mut slash = chars.length()
   for i = 7; i < chars.length(); i = i + 1 {
-    if chars[i] == '/' {
+    if chars[i] == '/' || chars[i] == '?' {
       slash = i
       break
     }
