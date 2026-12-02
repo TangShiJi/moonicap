@@ -1,0 +1,42 @@
+name: External Mooncakes consumer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Install public package without checking out source
+        run: |
+          mkdir "$RUNNER_TEMP/moonicap-consumer"
+          cd "$RUNNER_TEMP/moonicap-consumer"
+          moon new . --user external-check --name consumer
+          moon add TangShiJi/moonicap@0.1.0
+          mkdir verify
+          cat > verify/moon.pkg <<'EOF'
+          import { "TangShiJi/moonicap" @icap }
+          pkgtype(kind: "executable")
+          EOF
+          cat > verify/main.mbt <<'EOF'
+          ///|
+          fn main raise {
+            let request = @icap.message(Request(Reqmod,"icap://example/scan"),headers=[("Host","example")],body_kind=RequestBody,body=b"abcdef")
+            let responses = [b"ICAP/1.0 100 Continue\r\n\r\n",b"ICAP/1.0 204 No Content\r\nISTag: \"v1\"\r\n\r\n"]
+            let sent : Array[Bytes] = []
+            let action = @icap.exchange(request,()=>Ok(responses.remove(0)),wire=>{sent.push(wire);Ok(())},preview=Some(3)).unwrap()
+            assert_eq(action,Unchanged)
+            assert_eq(sent.length(),2)
+            assert_eq(sent[1],b"3\r\ndef\r\n0\r\n\r\n")
+            assert_eq(@icap.decode(sent[0]).unwrap().message.body,b"abc")
+            assert_true(@icap.decode(b"bad\r\n\r\n") is Err(_))
+            println("public MoonICAP installation and preview transaction passed")
+          }
+          EOF
+          moon check --target all --deny-warn
+          moon test --target all --deny-warn
+          moon run --target native verify
