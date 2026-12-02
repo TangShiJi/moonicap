@@ -20,6 +20,11 @@ jobs:
       - run: moon check --target all --deny-warn
       - run: moon test --target all --deny-warn
       - run: moon build --target native --release cmd/main
+      - name: Runnable downstream scenarios
+        run: |
+          moon run --target native examples/upload_scan
+          moon run --target native examples/proxy_response
+          moon run --target native examples/service_options
       - run: moon package --list
       - name: Install independent ICAP service
         run: |
@@ -30,9 +35,11 @@ jobs:
       - name: Real c-icap interoperability
         run: |
           sudo systemctl stop c-icap || true
-          sudo c-icap -N -d 3 > _build/c-icap.log 2>&1 &
+          sudo mkdir -p /run/c-icap
+          sudo sed -i -E 's/^User .*/User root/; s/^Group .*/Group root/; s#^PidFile .*#PidFile /tmp/moonicap-ci.pid#' /etc/c-icap/c-icap.conf
+          sudo c-icap -N -D -d 3 > _build/c-icap.log 2>&1 &
           CLI=$(find _build/native/release/build/cmd/main -type f -executable -name '*.exe' | head -1)
-          python scripts/interop_cicap.py --cli "$CLI"
+          python scripts/interop_cicap.py --cli "$CLI" || { cat _build/c-icap.log; sudo tail -100 /var/log/c-icap/server.log || true; exit 1; }
       - name: Upload independent results
         if: always()
         uses: actions/upload-artifact@v4

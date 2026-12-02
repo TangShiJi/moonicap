@@ -1,0 +1,5 @@
+import {
+  "TangShiJi/moonicap" @icap,
+}
+
+pkgtype(kind: "executable")
