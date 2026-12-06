@@ -16,7 +16,7 @@ jobs:
           mkdir "$RUNNER_TEMP/moonicap-consumer"
           cd "$RUNNER_TEMP/moonicap-consumer"
           moon new . --user external-check --name consumer
-          moon add TangShiJi/moonicap@0.1.0
+          moon add TangShiJi/moonicap@0.1.1
           mkdir verify
           cat > verify/moon.pkg <<'EOF'
           import { "TangShiJi/moonicap" @icap }

@@ -5,7 +5,7 @@
 ## 安装与最小使用
 
 ```bash
-moon add TangShiJi/moonicap@0.1.0
+moon add TangShiJi/moonicap@0.1.1
 ```
 
 在使用方 moon.pkg 中导入 `"TangShiJi/moonicap" @icap`：
@@ -65,6 +65,6 @@ moon run --target native examples/service_options
 
 ## 原创与许可
 
-原创 MoonBit 实现，依据 RFC 3507 独立设计，没有移植其他实现。代码 Apache-2.0。c-icap 仅作独立互操作测试服务，不复制或链接其源代码。生态查重见 docs/ecosystem-audit.json；2026-12-02 检索 4188 个模块的名称、描述、关键词，未发现 ICAP 同题命中，结论限定于公开元数据检索。
+协议代码为原创 MoonBit 实现，依据 RFC 3507 独立设计，采用 Apache-2.0。`.github/workflows/copilot-setup-steps.yml` 改编自 GitHub Docs 示例并保留说明性注释，该文件采用 MIT，文件头携带完整 GitHub 版权、授权及免责声明，原文另见 [LICENSES/GitHubDocs-MIT.txt](LICENSES/GitHubDocs-MIT.txt)，适用范围见 [NOTICE](NOTICE)。c-icap 仅作独立互操作测试服务，不复制或链接其源代码。生态查重见 docs/ecosystem-audit.json；2026-12-02 检索 4188 个模块的名称、描述、关键词，未发现 ICAP 同题命中，结论限定于公开元数据检索。
 
 0.1.x 接收兼容修复，修改必须保留协议反例与独立服务验证；性能优化先保留语义，再比较同一基准。见 CONTRIBUTING.md、SECURITY.md 和 NOTICE。此项目使用独立目录和仓库，与本人的分页、CDDL、NATS 或韧性库方向不同。

@@ -1,5 +1,20 @@
 MoonICAP - original MoonBit implementation by TangShiJi, 2026.
-Code: Apache License 2.0 (LICENSE).
+Original protocol code: Apache License 2.0 (LICENSE).
+
+Third-party code sample: .github/workflows/copilot-setup-steps.yml is adapted
+from GitHub Docs, including explanatory comments. That workflow file is
+distributed under MIT, with the complete GitHub copyright, permission and
+disclaimer notice embedded in its header and reproduced verbatim in
+LICENSES/GitHubDocs-MIT.txt. It is not represented as solely original code.
+Copyright 2026 GitHub.
+Source article:
+https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment
+Upstream license:
+https://github.com/github/docs/blob/main/LICENSE-CODE
+Verified upstream LICENSE-CODE Git blob:
+6bc46813523b6b375bd5c31e2b8c2d5a6a4f55e9 (2026-12-06).
+MoonBit setup commands were customized for this project. The protocol library
+remains under Apache-2.0; the workflow's MIT notice is a separate requirement.
 
 Design reference: RFC 3507, Internet Content Adaptation Protocol (ICAP).
 https://www.rfc-editor.org/rfc/rfc3507.html

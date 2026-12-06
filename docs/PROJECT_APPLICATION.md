@@ -29,8 +29,8 @@
 
 **验收产物与复现**
 
-已交付库、CLI、三个可运行示例、四目标各 24 项测试及 CI；与独立 c-icap 0.5.10 完成真实 TCP 九场景互操作。`TangShiJi/moonicap@0.1.0` 已发布至 Mooncakes，全新消费者安装后完成预览、续传与终态断言。可执行 `moon add TangShiJi/moonicap@0.1.0` 安装；具体输入、边界、性能基线和公开验证记录见 `docs/ACCEPTANCE.md`、`docs/RELEASE_EVIDENCE.md`。测试数量作为佐证，不替代行为验收。
+已交付库、CLI、三个可运行示例、四目标各 24 项测试及 CI；与独立 c-icap 0.5.10 完成真实 TCP 九场景互操作。`TangShiJi/moonicap@0.1.1` 已发布至 Mooncakes，全新消费者安装后完成预览、续传与终态断言。可执行 `moon add TangShiJi/moonicap@0.1.1` 安装；具体输入、边界、性能基线和公开验证记录见 `docs/ACCEPTANCE.md`、`docs/RELEASE_EVIDENCE.md`。测试数量作为佐证，不替代行为验收。
 
 **原创、参考与许可**
 
-根据 [RFC 3507](https://www.rfc-editor.org/rfc/rfc3507.html) 独立实现，代码采用 Apache-2.0，未移植既有 ICAP 库。[c-icap](https://c-icap.sourceforge.net/) 仅作外部互操作测试服务，未复制或链接其源码，其许可单独适用；来源说明见 NOTICE。兼容修复保留失败案例和互操作回归，API 变更同步使用说明与安装样例。
+协议代码根据 [RFC 3507](https://www.rfc-editor.org/rfc/rfc3507.html) 独立实现，采用 Apache-2.0，未移植既有 ICAP 库。Copilot 初始化工作流改编自 GitHub Docs 示例，按 MIT 分发，已在文件头和 `LICENSES/GitHubDocs-MIT.txt` 保留 GitHub 版权及完整许可。[c-icap](https://c-icap.sourceforge.net/) 仅作外部互操作服务，未复制或链接其源码。各部分来源与许可见 NOTICE；兼容修复保留反例、互操作及安装回归。

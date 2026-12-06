@@ -45,14 +45,14 @@ fn main {
     @env.exit(2)
   }
   match args[1] {
-    "--version" => println("MoonICAP 0.1.0")
+    "--version" => println("MoonICAP 0.1.1")
     "options" if args.length() == 3 => {
       let service = @icap.parse_uri(args[2]).unwrap()
       emit(
         @icap.encode(
           @icap.message(Request(Options, args[2]), headers=[
             ("Host", service.authority),
-            ("User-Agent", "MoonICAP/0.1.0"),
+            ("User-Agent", "MoonICAP/0.1.1"),
           ]),
         ),
       )
