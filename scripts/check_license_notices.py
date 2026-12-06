@@ -7,7 +7,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 license_path = root / 'LICENSES/GitHubDocs-MIT.txt'
-payload = license_path.read_bytes()
+payload = license_path.read_bytes().replace(b'\r\n', b'\n')
 # GitHub Docs LICENSE-CODE blob verified on 2026-12-06. Pin the actual notice
 # rather than silently substituting a generic MIT text without attribution.
 blob = b'blob ' + str(len(payload)).encode() + b'\0' + payload

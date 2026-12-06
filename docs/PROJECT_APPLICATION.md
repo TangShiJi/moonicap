@@ -6,7 +6,7 @@
 - 参赛者：唐仕吉；联系方式：t1622051617@qq.com / 13384247418
 - GitHub 仓库：[TangShiJi/moonicap](https://github.com/TangShiJi/moonicap)
 - 项目方向：新生态项目 / MoonBit 网络协议与安全网关基础库
-- 项目性质：原创项目，非移植；许可证：Apache-2.0
+- 项目性质：原创项目，非移植；协议代码 Apache-2.0，附带工作流 MIT，范围见参考说明
 
 **项目简介与生态价值**
 
