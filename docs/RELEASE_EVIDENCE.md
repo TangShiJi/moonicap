@@ -1,4 +1,16 @@
-# 0.1.0 验收与发布证据
+# 验收、发布与许可修复证据
+
+## 0.1.1 许可通知修复（2026-12-06）
+
+- 源码：`030682ca694f6c890c343273f1a68fdce560c82f`。GitHub 示例工作流的文件头完整携带 GitHub 版权及 MIT 全文；独立原文见 LICENSES/GitHubDocs-MIT.txt，适用范围见 NOTICE。复审说明见 LICENSE_REVIEW_FIX.md。
+- [CI 47631694966](https://github.com/TangShiJi/moonicap/actions/runs/47631694966) 成功：包含版权通知检查、四目标各 24 项测试、三个示例及独立 c-icap 九场景互操作。工作流本身的 [Copilot Setup Steps 47631627750](https://github.com/TangShiJi/moonicap/actions/runs/47631627750) 亦成功。
+- [发布 47631765426](https://github.com/TangShiJi/moonicap/actions/runs/47631765426) 成功；[Mooncakes 0.1.1](https://mooncakes.io/docs/TangShiJi/moonicap%400.1.1) 返回 build_status=success、yanked=false，快照见 evidence/mooncakes-0.1.1.json。
+- [外部安装 47631836180](https://github.com/TangShiJi/moonicap/actions/runs/47631836180) 成功：全新模块下载 0.1.1，四目标检查并原生执行公开 API 的预览/续传/204 和反例断言，无本地源码引用。
+- 实际分发检查：git archive 的源码 ZIP 包含带完整行内 MIT 通知的工作流以及独立许可证和 NOTICE；moon package 的 ZIP 不包含工作流，但携带 LICENSE、NOTICE、LICENSES/GitHubDocs-MIT.txt。Windows CRLF 与上游 LF 文本归一化后相同，没有删改授权条款。
+- 回归守卫已验证：删除行内版权行将失败，CRLF 完整副本通过；发布前也运行同一检查。该守卫不代表对所有版权问题的全面法律审查。
+- 自有协议代码仍为 Apache-2.0；c-icap 仍是未打包/链接的外部测试服务。本次临时发布凭据已删除。
+
+以下保留 0.1.0 历史记录；复审使用 main 当前受审树或 v0.1.1，以免仍引用旧版工作流。
 
 ## 最终公开发布与外部安装（2026-12-02）
 
