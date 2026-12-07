@@ -1,5 +1,14 @@
 # 验收、发布与许可修复证据
 
+## 0.1.2 最终验收强化（2026-12-07）
+
+- 发布源码 `6f9ca8caf1b7af09b2a89ebed1fcd01ce0aebd74`；[CI 47776730806](https://github.com/TangShiJi/moonicap/actions/runs/47776730806) 成功，包含四目标各 29 项测试、三个示例、36 条独立原始报文、独立 c-icap 九场景与 MIT 通知检查。
+- 0.1.1 源码基线在同一批 36 条报文中有 8 个不符（1 次误拒、7 次误放）；本版为 0 个不符。旧报告没有删除，见 evidence/wire-baseline-0.1.1.json；本版 CI 原始报告见 evidence/wire-acceptance-0.1.2.json 和 evidence/cicap-interop-0.1.2.json。能力合并与终态残留的额外回归见 acceptance_wbtest.mbt。
+- [发布 47776881208](https://github.com/TangShiJi/moonicap/actions/runs/47776881208) 成功；[公开包 0.1.2](https://mooncakes.io/docs/TangShiJi/moonicap%400.1.2) 返回 version=0.1.2、build_status=success、yanked=false，元数据快照见 evidence/mooncakes-0.1.2.json。
+- [外部消费者 47777016268](https://github.com/TangShiJi/moonicap/actions/runs/47777016268) 成功：未检出仓库，直接下载 0.1.2、四目标检查并原生运行 Preview/100/续传/204；另断言重复 Methods 合并、空 ISTag 接受和非法引号拒绝。消费者自身测试函数为 0，行为断言由 verify 程序执行，核心 29 项测试在库 CI 独立执行。
+- 发布用临时 GitHub Secret 已移除。协议代码仍为 Apache-2.0，GitHub 示例工作流的完整 MIT 通知和文件级划分保持有效。
+- 本次针对历史未发布与校验误判教训的复现步骤及实际修复范围见 FINAL_ACCEPTANCE.md。以上记录是技术证据，不代表赛事组已经给出最终验收结论。
+
 ## 0.1.1 许可通知修复（2026-12-06）
 
 - 源码：`030682ca694f6c890c343273f1a68fdce560c82f`。GitHub 示例工作流的文件头完整携带 GitHub 版权及 MIT 全文；独立原文见 LICENSES/GitHubDocs-MIT.txt，适用范围见 NOTICE。复审说明见 LICENSE_REVIEW_FIX.md。
