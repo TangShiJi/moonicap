@@ -8,7 +8,7 @@
 | README | 固定版本安装、导入、SDK 示例、CLI、范围、命令 |
 | CI | 格式、四目标检查/测试、Release 构建、三个示例、独立 c-icap、包内容审计 |
 | 可运行示例 | examples/upload_scan、proxy_response、service_options 均有可失败断言 |
-| 完整核心路径测试 | 24 个测试/目标，含半双工交互、资源限制、错误、所有拆分边界、512 随机输入和有效报文变异 |
+| 完整核心路径测试 | 29 个测试/目标，含半双工交互、资源限制、错误、所有拆分边界、512 随机输入和有效报文变异 |
 | Mooncakes 发布 | 发布后用全新模块 moon add 验证，不能仅提供仓库代码或本地引用 |
 | 开源许可 | 自有协议代码 Apache-2.0；GitHub 示例工作流 MIT，行内完整通知、LICENSES 原文及 NOTICE 说明；c-icap 仅为外部服务 |
 

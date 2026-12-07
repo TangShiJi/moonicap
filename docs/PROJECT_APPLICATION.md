@@ -29,7 +29,7 @@
 
 **验收产物与复现**
 
-已交付库、CLI、三个可运行示例、四目标各 24 项测试及 CI；与独立 c-icap 0.5.10 完成真实 TCP 九场景互操作。`TangShiJi/moonicap@0.1.1` 已发布至 Mooncakes，全新消费者安装后完成预览、续传与终态断言。可执行 `moon add TangShiJi/moonicap@0.1.1` 安装；具体输入、边界、性能基线和公开验证记录见 `docs/ACCEPTANCE.md`、`docs/RELEASE_EVIDENCE.md`。测试数量作为佐证，不替代行为验收。
+已交付库、CLI、三个可运行示例、四目标各 29 项测试及 CI；与独立 c-icap 0.5.10 完成真实 TCP 九场景互操作。`TangShiJi/moonicap@0.1.2` 已发布至 Mooncakes，全新消费者安装后完成预览、续传与终态断言。可执行 `moon add TangShiJi/moonicap@0.1.2` 安装；具体输入、边界、性能基线和公开验证记录见 `docs/ACCEPTANCE.md`、`docs/RELEASE_EVIDENCE.md`。测试数量作为佐证，不替代行为验收。
 
 **原创、参考与许可**
 

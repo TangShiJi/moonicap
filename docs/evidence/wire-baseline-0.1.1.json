@@ -1,0 +1,300 @@
+{
+  "cases": 36,
+  "failures": 8,
+  "results": [
+    {
+      "id": "options-without-encapsulation",
+      "base64": "T1BUSU9OUyBpY2FwOi8vYS9zIElDQVAvMS4wDQpIb3N0OiBhDQoNCg==",
+      "exit": 0,
+      "method": "OPTIONS",
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=OPTIONS\r\nbody=\r\nconsumed=40\r\n"
+    },
+    {
+      "id": "empty-body-0",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQowDQoNCg==",
+      "exit": 0,
+      "body": "",
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=73\r\n"
+    },
+    {
+      "id": "empty-body-000",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQowMDANCg0K",
+      "exit": 0,
+      "body": "",
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=75\r\n"
+    },
+    {
+      "id": "binary-body",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtYm9keT0wDQoNCjMNCgD/eA0KMA0KDQo=",
+      "exit": 0,
+      "body": "AP94",
+      "status": 200,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "status=200\r\nbody=AP94\r\nconsumed=71\r\n"
+    },
+    {
+      "id": "http-GET / HTTP/1.1",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWhkcj0wLCBudWxsLWJvZHk9MjcNCg0KR0VUIC8gSFRUUC8xLjENCkhvc3Q6IGENCg0K",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=108\r\n"
+    },
+    {
+      "id": "http-CONNECT a:443 HTTP/1.1",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWhkcj0wLCBudWxsLWJvZHk9MzUNCg0KQ09OTkVDVCBhOjQ0MyBIVFRQLzEuMQ0KSG9zdDogYQ0KDQo=",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=116\r\n"
+    },
+    {
+      "id": "http-OPTIONS * HTTP/1.0",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWhkcj0wLCBudWxsLWJvZHk9MzENCg0KT1BUSU9OUyAqIEhUVFAvMS4wDQpIb3N0OiBhDQoNCg==",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=112\r\n"
+    },
+    {
+      "id": "valid-tag-\"\"",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpNZXRob2RzOiBSRVFNT0QNCklTVGFnOiAiIg0KRW5jYXBzdWxhdGVkOiBudWxsLWJvZHk9MA0KDQo=",
+      "exit": 0,
+      "actual_exit": 2,
+      "passed": false,
+      "output": "status=200\r\nbody=\r\nconsumed=74\r\nmalformed at 0: missing or invalid ISTag\r\n"
+    },
+    {
+      "id": "valid-tag-\"v1\"",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpNZXRob2RzOiBSRVFNT0QNCklTVGFnOiAidjEiDQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "status=200\r\nbody=\r\nconsumed=76\r\ncapability=REQMOD\r\n"
+    },
+    {
+      "id": "valid-tag-\"a\\\"b\"",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpNZXRob2RzOiBSRVFNT0QNCklTVGFnOiAiYVwiYiINCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "status=200\r\nbody=\r\nconsumed=78\r\ncapability=REQMOD\r\n"
+    },
+    {
+      "id": "valid-tag-\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpNZXRob2RzOiBSRVFNT0QNCklTVGFnOiAieHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgiDQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "status=200\r\nbody=\r\nconsumed=106\r\ncapability=REQMOD\r\n"
+    },
+    {
+      "id": "repeated-methods",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpNZXRob2RzOiBSRVFNT0QNCk1ldGhvZHM6IFJFU1BNT0QNCklTVGFnOiAidjEiDQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "status=200\r\nbody=\r\nconsumed=94\r\ncapability=REQMOD\r\n"
+    },
+    {
+      "id": "folded-header",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENClgtTm90ZTogYQ0KIGINCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=84\r\n"
+    },
+    {
+      "id": "quoted-extension",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtYm9keT0wDQoNCjE7IHRhZz0iYTtiIg0KeA0KMA0KDQo=",
+      "exit": 0,
+      "body": "eA==",
+      "actual_exit": 0,
+      "passed": true,
+      "output": "status=200\r\nbody=eA==\r\nconsumed=80\r\n"
+    },
+    {
+      "id": "zero-preview-ieof",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENClByZXZpZXc6IDANCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQowOyBpZW9mDQoNCg==",
+      "exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=91\r\n"
+    },
+    {
+      "id": "bad-tag-unquoted",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogdW5xdW90ZWQNCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "status=200\r\nbody=\r\nconsumed=63\r\n"
+    },
+    {
+      "id": "bad-tag-\"a\"b\"",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogImEiYiINCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "status=200\r\nbody=\r\nconsumed=60\r\n"
+    },
+    {
+      "id": "bad-tag-\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCINCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "status=200\r\nbody=\r\nconsumed=90\r\n"
+    },
+    {
+      "id": "control-0",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGEADQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 41: invalid header name or value\r\n"
+    },
+    {
+      "id": "control-11",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGELDQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 41: invalid header name or value\r\n"
+    },
+    {
+      "id": "control-12",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGEMDQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 41: invalid header name or value\r\n"
+    },
+    {
+      "id": "control-127",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGF/DQpFbmNhcHN1bGF0ZWQ6IG51bGwtYm9keT0wDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 41: invalid header name or value\r\n"
+    },
+    {
+      "id": "bad-http-GET  / HTTP/1.1",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWhkcj0wLCBudWxsLWJvZHk9MTkNCg0KR0VUICAvIEhUVFAvMS4xDQoNCg==",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=100\r\n"
+    },
+    {
+      "id": "bad-http-GET / HTTP/bad",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWhkcj0wLCBudWxsLWJvZHk9MTgNCg0KR0VUIC8gSFRUUC9iYWQNCg0K",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "method=REQMOD\r\nbody=\r\nconsumed=99\r\n"
+    },
+    {
+      "id": "bad-http-HTTP/1.1 xyz OK",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtaGRyPTAsIG51bGwtYm9keT0xOQ0KDQpIVFRQLzEuMSB4eXogT0sNCg0K",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "status=200\r\nbody=\r\nconsumed=90\r\n"
+    },
+    {
+      "id": "bad-http-HTTP/1.1 999 Bad",
+      "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtaGRyPTAsIG51bGwtYm9keT0yMA0KDQpIVFRQLzEuMSA5OTkgQmFkDQoNCg==",
+      "exit": 2,
+      "actual_exit": 0,
+      "passed": false,
+      "output": "status=200\r\nbody=\r\nconsumed=91\r\n"
+    },
+    {
+      "id": "nonzero-offset",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MQ0KDQowDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 68: first encapsulated offset must be zero\r\n"
+    },
+    {
+      "id": "bad-method-body",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVzLWJvZHk9MA0KDQowDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 0: invalid REQMOD request layout\r\n"
+    },
+    {
+      "id": "offset-short",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWhkcj0wLCBudWxsLWJvZHk9Mw0KDQpHRVQ=",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 83: HTTP section ends before start line CRLF\r\n"
+    },
+    {
+      "id": "nonhex",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQp4eXoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 73: invalid chunk length\r\n"
+    },
+    {
+      "id": "bad-chunk-delimiter",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQoxDQp4WFgwDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 74: chunk data missing CRLF\r\n"
+    },
+    {
+      "id": "ieof-data-chunk",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQoxOyBpZW9mDQp4DQowDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 77: ieof only allowed on terminal chunk\r\n"
+    },
+    {
+      "id": "forbidden-trailer",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQowDQpIb3N0OiBldmlsDQoNCg==",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 0: invalid trailer\r\n"
+    },
+    {
+      "id": "incomplete-body",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkVuY2Fwc3VsYXRlZDogcmVxLWJvZHk9MA0KDQo1DQphYg==",
+      "exit": 3,
+      "actual_exit": 3,
+      "passed": true,
+      "output": "incomplete\r\n"
+    },
+    {
+      "id": "bare-LF",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjAKSG9zdDogYQoK",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 29: bare LF; CRLF required\r\n"
+    },
+    {
+      "id": "duplicate-host",
+      "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkhvc3Q6IGINCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
+      "exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "output": "malformed at 0: duplicate Host\r\n"
+    }
+  ]
+}

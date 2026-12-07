@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 - 2026-12-07
+
+- Fix legal repeated list headers losing later method capabilities and accept empty quoted ISTag values.
+- Reject malformed encapsulated HTTP start lines and malformed/oversized ISTags.
+- Reject incomplete bytes after a final transaction response before returning its result.
+- Use explicit SP/HT trimming and validate raw header controls before normalization; preserve existing valid behavior.
+- Add 36 independently specified wire fixtures, paired valid/invalid cases and a recorded 0.1.1 source baseline with eight mismatches, rather than relying on encoder/decoder roundtrips alone.
+- Keep MIT notice checks and independent c-icap integration; verify public package installation again for this release.
+
 ## 0.1.1 - 2026-12-06
 
 - Restore the GitHub Docs copyright and complete MIT notice for the adapted Copilot setup workflow, both inline and in LICENSES/GitHubDocs-MIT.txt.
