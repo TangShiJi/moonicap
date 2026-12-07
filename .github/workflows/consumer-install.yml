@@ -16,7 +16,7 @@ jobs:
           mkdir "$RUNNER_TEMP/moonicap-consumer"
           cd "$RUNNER_TEMP/moonicap-consumer"
           moon new . --user external-check --name consumer
-          moon add TangShiJi/moonicap@0.1.1
+          moon add TangShiJi/moonicap@0.1.2
           mkdir verify
           cat > verify/moon.pkg <<'EOF'
           import { "TangShiJi/moonicap" @icap }
@@ -34,6 +34,9 @@ jobs:
             assert_eq(sent[1],b"3\r\ndef\r\n0\r\n\r\n")
             assert_eq(@icap.decode(sent[0]).unwrap().message.body,b"abc")
             assert_true(@icap.decode(b"bad\r\n\r\n") is Err(_))
+            let caps = @icap.capabilities(@icap.message(Response(200,"OK"),headers=[("Methods","REQMOD"),("Methods","RESPMOD"),("ISTag","\"\"")])).unwrap()
+            assert_eq(caps.methods.length(),2)
+            assert_true(@icap.decode(b"ICAP/1.0 200 OK\r\nISTag: \"a\"b\"\r\nEncapsulated: null-body=0\r\n\r\n") is Err(_))
             println("public MoonICAP installation and preview transaction passed")
           }
           EOF

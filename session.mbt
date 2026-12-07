@@ -170,9 +170,7 @@ fn ClientSession::handle(
   }
   if status == 200 || status == 204 {
     match header(response.headers, "ISTag") {
-      Some(tag) if tag.has_prefix("\"") &&
-        tag.has_suffix("\"") &&
-        tag.length() > 2 => ()
+      Some(tag) if valid_istag(tag) => ()
       _ =>
         return Err(Malformed("successful adaptation requires quoted ISTag", 0))
     }
@@ -233,6 +231,10 @@ pub fn ClientSession::receive(
   }
   if actions.is_empty() {
     actions.push(NeedInput)
+  }
+  if self.phase == Done && self.decoder.pending_bytes() > 0 {
+    self.phase = Broken
+    return Err(Malformed("bytes after final transaction response", 0))
   }
   Ok(actions)
 }

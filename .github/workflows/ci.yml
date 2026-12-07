@@ -41,6 +41,7 @@ jobs:
           sudo sed -i -E 's/^User .*/User root/; s/^Group .*/Group root/; s#^PidFile .*#PidFile /tmp/moonicap-ci.pid#' /etc/c-icap/c-icap.conf
           sudo c-icap -N -D -d 3 > _build/c-icap.log 2>&1 &
           CLI=$(find _build/native/release/build/cmd/main -type f -executable -name '*.exe' | head -1)
+          python scripts/check_wire_corpus.py --cli "$CLI"
           python scripts/interop_cicap.py --cli "$CLI" || { cat _build/c-icap.log; sudo tail -100 /var/log/c-icap/server.log || true; exit 1; }
       - name: Upload independent results
         if: always()
@@ -50,3 +51,4 @@ jobs:
           path: |
             _build/cicap-interop.json
             _build/c-icap.log
+            _build/wire-acceptance.json

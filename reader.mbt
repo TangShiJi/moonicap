@@ -69,6 +69,9 @@ fn Reader::fields(self : Reader) -> Array[(String, String)] raise WireError {
   let start = self.pos
   while true {
     let line = self.line()
+    if !safe_value(line) {
+      self.fail("control character in header field")
+    }
     if self.pos - start > self.bounds.max_head {
       raise WireError(LimitExceeded("header block"))
     }
@@ -80,7 +83,7 @@ fn Reader::fields(self : Reader) -> Array[(String, String)] raise WireError {
         self.fail("fold without previous header")
       }
       let (name, value) = result[result.length() - 1]
-      let continuation = line.trim().to_owned()
+      let continuation = trim_ows(line)
       if !safe_value(continuation) {
         self.fail("invalid folded value")
       }
@@ -102,9 +105,7 @@ fn Reader::fields(self : Reader) -> Array[(String, String)] raise WireError {
       self.fail("header missing colon")
     }
     let name = String::from_array(chars[:colon].to_owned())
-    let value = String::from_array(chars[colon + 1:].to_owned())
-      .trim()
-      .to_owned()
+    let value = trim_ows(String::from_array(chars[colon + 1:].to_owned()))
     if !token(name) || !safe_value(value) {
       self.fail("invalid header name or value")
     }
@@ -160,7 +161,7 @@ fn Reader::chunks(
     }
     let mut ieof = false
     for i = 1; i < parts.length(); i = i + 1 {
-      let ext = parts[i].trim().to_owned()
+      let ext = trim_ows(parts[i])
       if ext == "ieof" {
         ieof = true
       } else if !valid_extension(ext) {
@@ -246,12 +247,8 @@ fn Reader::http_headers(
     }
     WireError(e) => raise WireError(e)
   }
-  if response {
-    if !line.has_prefix("HTTP/") {
-      self.fail("expected HTTP response headers")
-    }
-  } else if !line.contains(" HTTP/") {
-    self.fail("expected HTTP request headers")
+  if !valid_http_start(line, response) {
+    self.fail("invalid encapsulated HTTP start line")
   }
   let fields = nested.fields() catch {
     WireError(Incomplete) => {
@@ -307,10 +304,10 @@ fn Reader::read_message(self : Reader) -> Decoded raise WireError {
         }
       }
   }
-  let entities = layout.split(",").map(s => s.trim().to_owned()).to_array()
+  let entities = layout.split(",").map(s => trim_ows(s.to_owned())).to_array()
   let sections : Array[(String, Int32)] = []
   for entity in entities {
-    let pair = entity.split("=").map(s => s.trim().to_owned()).to_array()
+    let pair = entity.split("=").map(s => trim_ows(s.to_owned())).to_array()
     if pair.length() != 2 {
       self.fail("invalid Encapsulated entry")
     }

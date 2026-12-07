@@ -16,14 +16,23 @@ fn list_header(
   fields : Array[(String, String)],
   name : String,
 ) -> Array[String] {
-  match header(fields, name) {
-    Some(value) => value.split(",").map(s => s.trim().to_owned()).to_array()
-    None => []
+  let values : Array[String] = []
+  for (key, value) in fields {
+    if key.to_lower() == name.to_lower() {
+      values.append(
+        value.split(",").map(s => trim_ows(s.to_owned())).to_array(),
+      )
+    }
   }
+  values
 }
 
 ///|
 pub fn capabilities(response : Message) -> Result[Capabilities, ProtocolError] {
+  match validate_message(response) {
+    Ok(_) => ()
+    Err(e) => return Err(e)
+  }
   if !(response.start is Response(200, _)) {
     return Err(Malformed("OPTIONS requires successful response", 0))
   }
@@ -49,9 +58,7 @@ pub fn capabilities(response : Message) -> Result[Capabilities, ProtocolError] {
     methods.push(verb)
   }
   let istag = match header(response.headers, "ISTag") {
-    Some(tag) if tag.has_prefix("\"") &&
-      tag.has_suffix("\"") &&
-      tag.length() > 2 => tag
+    Some(tag) if valid_istag(tag) => tag
     _ => return Err(Malformed("missing or invalid ISTag", 0))
   }
   let numeric : Array[Int32?] = []

@@ -9,6 +9,9 @@ pub fn validate_message(value : Message) -> Result[Unit, ProtocolError] {
     if !token(name) || !safe_value(content) {
       return invalid("invalid header")
     }
+    if name.to_lower() == "istag" && !valid_istag(content) {
+      return invalid("invalid ISTag quoted string or length")
+    }
   }
   for name in ["Host", "Preview", "Encapsulated", "ISTag"] {
     if value.headers
