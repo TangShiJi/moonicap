@@ -8,6 +8,7 @@
 - 公开 [0.1.5 manifest](https://mooncakes.io/api/v0/manifest/TangShiJi/moonicap@0.1.5) 实测 `build_status=success`、`yanked=false`。发布后 [外部消费者 52124423129](https://github.com/TangShiJi/moonicap/actions/runs/52124423129) 成功，含四目标各 8 项回归、完整事务及新增必需头 API 断言；不检出协议源码。Windows 独立临时消费者也成功安装和运行。
 - 注册中心安装包中的根目录 12 个生产 MoonBit 文件与当前实现换行归一化后逐一相同，见 evidence/installed-source-0.1.5.json；避免仅上传 GitHub、遗漏发布新实现。
 - 上一轮文档提交对应的 CI 52086199773 中 macOS 任务被取消，整次运行未成功；Linux/Windows 成功。记录保留，不将“曾经三宿主通过”当作所有后续版本均通过。本轮 macOS 是否成功以该工作流和追加的 jobs 状态为准，不预填结果。
+- 后续实测确认：本轮 CI 52124351782 最终 success，Linux、Windows、macOS 三任务均成功；最终 jobs 状态已更新到 evidence/ci-0.1.5.json。前一条取消记录属于旧运行，不是本轮成功的替代证据。
 - 主库仍为传输无关客户端协议引擎；CLI 累计字节重放仅是小规模验证适配器，八个 echo 场景不证明真实杀毒引擎结果、厂商认证或生产吞吐。README、教程及申报书的安装版本已同步到 0.1.5。
 
 ## 对照参照项目的工程交付复核（2026-12-27）

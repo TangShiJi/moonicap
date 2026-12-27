@@ -15,8 +15,8 @@
     },
     {
       "name": "Portable SDK (macos-latest)",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "html_url": "https://github.com/TangShiJi/moonicap/actions/runs/52124351782/job/161176312756"
     }
   ]
