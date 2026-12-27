@@ -1,6 +1,6 @@
 # MoonICAP
 
-本次验收强化：[双向正确性与基线对照](docs/FINAL_ACCEPTANCE.md)。36 条独立原始报文同时检验合法接受和违规拒绝，记录 0.1.1 的八个不符以及本版修复结果；CI 每次执行并保留报告。
+本次验收强化：[双向正确性与基线对照](docs/FINAL_ACCEPTANCE.md)。45 条独立原始报文同时检验合法接受和违规拒绝，记录 0.1.1 的八个不符以及本版修复结果；CI 每次执行并保留报告。
 
 [![CI](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml/badge.svg)](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml)
 
@@ -11,7 +11,7 @@
 ## 安装与最小使用
 
 ```bash
-moon add TangShiJi/moonicap@0.1.3
+moon add TangShiJi/moonicap@0.1.4
 ```
 
 在使用方 moon.pkg 中导入 `"TangShiJi/moonicap" @icap`：
@@ -35,6 +35,8 @@ let actions = client.receive(b"ICAP/1.0 100 Continue\r\n\r\n").unwrap()
 MoonBit 原生 ICAP/1.0 协议编解码、OPTIONS 协商与 Preview 客户端交互引擎。面向上传扫描、HTTP 请求过滤和响应内容适配；接入符合 RFC 3507 的适配服务。它不提供杀毒引擎，也不会将服务器返回 204 直接解释为“文件安全”。
 
 核心库与传输分离：调用方负责 TCP/TLS、超时与重连，库负责字节边界、封装偏移、chunked body、Preview/100/204 状态和错误。通过 bytes API 可接入 MoonBit 原生服务器或 Wasm 宿主。
+
+0.1.4: [RFC 3507 standards review and compatibility boundaries](docs/STANDARD_REVIEW.md).
 
 ## 范围
 
@@ -67,7 +69,7 @@ moon run --target native examples/proxy_response
 moon run --target native examples/service_options
 ```
 
-32 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
+40 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
 
 [兼容与资源边界](docs/COMPATIBILITY.md)、[九项验收](docs/ACCEPTANCE.md)、[性能基线](docs/BENCHMARKS.md)、[发布证据](https://github.com/TangShiJi/moonicap/blob/main/docs/RELEASE_EVIDENCE.md)。安装成功必须由公开包和不检出源码的消费者共同验证。
 

@@ -124,7 +124,16 @@ pub fn ClientSession::start(
       self.original.trailers
     },
   )
-  match encode(request, bounds=self.decoder.bounds) {
+  match
+    encode(
+      request,
+      bounds=self.decoder.bounds,
+      chunk_size=if self.decoder.bounds.max_chunk < 8192 {
+        self.decoder.bounds.max_chunk
+      } else {
+        8192
+      },
+    ) {
     Ok(bytes) => {
       self.phase = if self.preview_size is Some(_) &&
         self.original.body_kind != NoBody {
@@ -191,6 +200,18 @@ fn ClientSession::handle(
   if self.verb == Respmod &&
     (response.request_headers is Some(_) || response.body_kind == RequestBody) {
     return Err(Malformed("REQMOD result in RESPMOD transaction", 0))
+  }
+  if self.verb != Options && response.body_kind == OptionsBody {
+    return Err(Malformed("OPTIONS body in adaptation transaction", 0))
+  }
+  if self.verb == Reqmod && response.response_headers is Some(http) {
+    // Section 4.8.2 permits satisfying a request only with an HTTP error.
+    let line = text(http).unwrap().split("\r\n").to_array()[0].to_owned()
+    let parts = line.split(" ").to_array()
+    match decimal(parts[1].to_owned()) {
+      Some(code) if code >= 400 && code <= 599 => ()
+      _ => return Err(Malformed("REQMOD satisfaction requires HTTP error", 0))
+    }
   }
   if self.verb == Options &&
     (

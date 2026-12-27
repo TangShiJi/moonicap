@@ -9,7 +9,7 @@ pub fn prepare_http(
   start_line : String,
   fields : Array[(String, String)],
 ) -> Result[AdaptationHeaders, ProtocolError] {
-  if start_line.is_empty() || !safe_value(start_line) {
+  if !valid_http_start(start_line, start_line.has_prefix("HTTP/")) {
     return Err(Malformed("invalid encapsulated HTTP start line", 0))
   }
   let excluded = [
@@ -23,7 +23,14 @@ pub fn prepare_http(
     }
     if name.to_lower() == "connection" {
       for part in value.split(",") {
-        nominated.push(part.trim().to_owned().to_lower())
+        let name = trim_ows(part.to_owned())
+        if name.is_empty() {
+          continue
+        }
+        if !token(name) {
+          return Err(Malformed("invalid Connection field name", 0))
+        }
+        nominated.push(name.to_lower())
       }
     }
   }

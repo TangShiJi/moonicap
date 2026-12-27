@@ -148,7 +148,11 @@ pub fn encode_chunks(
   }
   append_bytes(output, if ieof { b"0; ieof\r\n" } else { b"0\r\n" })
   for (name, value) in trailers {
-    if !token(name) || !safe_value(value) {
+    if !token(name) ||
+      !safe_value(value) ||
+      ["encapsulated", "host", "content-length", "transfer-encoding", "preview"].contains(
+        name.to_lower(),
+      ) {
       return Err(Malformed("invalid trailer", 0))
     }
     append_bytes(output, raw(name + ": " + value + "\r\n"))

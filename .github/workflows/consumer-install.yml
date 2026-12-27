@@ -18,7 +18,7 @@ jobs:
           mkdir "$RUNNER_TEMP/moonicap-consumer"
           cd "$RUNNER_TEMP/moonicap-consumer"
           moon new . --user external-check --name consumer
-          moon add TangShiJi/moonicap@0.1.3
+          moon add TangShiJi/moonicap@0.1.4
           mkdir verify
           cat > verify/moon.pkg <<'EOF'
           import { "TangShiJi/moonicap" @icap }
@@ -44,6 +44,122 @@ jobs:
             ignore(bounded.start().unwrap())
             assert_eq(bounded.receive(b"ICAP/1.0 100 Continue\r\n\r\n").unwrap(),[Send(b"2\r\nbc\r\n2\r\nde\r\n1\r\nf\r\n0\r\n\r\n")])
             println("public MoonICAP installation and preview transaction passed")
+          }
+          EOF
+          cat > verify/standard_test.mbt <<'EOF'
+          ///|
+          test "RFC 3507 allows advertised extension methods alongside core methods" {
+            let response = @icap.message(Response(200, "OK"), headers=[
+              ("Methods", "REQMOD, X-CUSTOM"),
+              ("ISTag", "\"v1\""),
+            ])
+            assert_true(@icap.capabilities(response) is Ok(_))
+            let caps = @icap.capabilities(response).unwrap()
+            assert_eq(caps.methods, [Reqmod])
+            assert_eq(caps.extension_methods, ["X-CUSTOM"])
+            let unsupported = @icap.capabilities(
+              @icap.message(Response(200, "OK"), headers=[
+                ("Methods", "X-CUSTOM"),
+                ("ISTag", "\"v1\""),
+              ]),
+            ).unwrap()
+            assert_eq(unsupported.methods, [])
+            assert_eq(unsupported.extension_methods, ["X-CUSTOM"])
+          }
+
+          ///|
+          test "transfer extensions match consistently independent of case" {
+            let caps = @icap.capabilities(
+              @icap.message(Response(200, "OK"), headers=[
+                ("Methods", "REQMOD"),
+                ("ISTag", "\"v1\""),
+                ("Transfer-Ignore", "JPG"),
+                ("Transfer-Complete", "*"),
+              ]),
+            ).unwrap()
+            assert_eq(caps.transfer_mode("jpg"), "ignore")
+            assert_eq(caps.transfer_mode("JPG"), "ignore")
+            assert_eq(caps.transfer_mode("png"), "complete")
+          }
+
+          ///|
+          test "adaptation transactions reject OPTIONS body even with a valid ISTag" {
+            for verb in [Reqmod, Respmod] {
+              let session = @icap.new_session(
+                @icap.message(Request(verb, "icap://a/s"), headers=[("Host", "a")]),
+              ).unwrap()
+              ignore(session.start().unwrap())
+              assert_true(
+                session.receive(
+                  b"ICAP/1.0 200 OK\r\nISTag: \"v1\"\r\nEncapsulated: opt-body=0\r\n\r\n0\r\n\r\n",
+                )
+                is Err(_),
+              )
+              assert_eq(session.phase(), Broken)
+            }
+          }
+
+          ///|
+          test "REQMOD may satisfy with HTTP error but cannot invent an HTTP success response" {
+            for
+              (http, allowed) in [
+                (b"HTTP/1.1 403 Forbidden\r\n\r\n", true),
+                (b"HTTP/1.1 200 OK\r\n\r\n", false),
+              ] {
+              let reply = @icap.message(
+                Response(200, "OK"),
+                headers=[("ISTag", "\"v1\"")],
+                response_headers=Some(http),
+              )
+              let session = @icap.new_session(
+                @icap.message(Request(Reqmod, "icap://a/s"), headers=[("Host", "a")]),
+              ).unwrap()
+              ignore(session.start().unwrap())
+              assert_eq(session.receive(@icap.encode(reply).unwrap()) is Ok(_), allowed)
+            }
+          }
+
+          ///|
+          test "Preview initial emission respects a small configured chunk size" {
+            let session = @icap.new_session(
+              @icap.message(
+                Request(Reqmod, "icap://a/s"),
+                headers=[("Host", "a")],
+                body_kind=RequestBody,
+                body=b"abcdef",
+              ),
+              preview=Some(3),
+              bounds=@icap.limits(max_chunk=2),
+            ).unwrap()
+            assert_true(session.start() is Ok(_))
+          }
+
+          ///|
+          test "ICAP URI empty port denotes default port per RFC 3507 section 4.2" {
+            assert_true(@icap.parse_uri("icap://a:/s") is Ok(uri) && uri.port == 1344)
+            assert_true(@icap.parse_uri("icap://[::1]:/s") is Ok(uri) && uri.port == 1344)
+            assert_true(@icap.parse_uri("ICAP://a/s") is Ok(_))
+          }
+
+          ///|
+          test "HTTP preparation rejects invalid start lines and malformed Connection tokens" {
+            assert_true(@icap.prepare_http("GET / HTTP/garbage", []) is Err(_))
+            assert_true(
+              @icap.prepare_http("GET / HTTP/1.1", [("Connection", "X Secret")]) is Err(_),
+            )
+            assert_true(
+              @icap.prepare_http("GET / HTTP/1.1", [
+                ("Connection", ", X-Secret,,"),
+                ("X-Secret", "private"),
+              ])
+              is Ok(_),
+            )
+          }
+
+          ///|
+          test "public chunk writer rejects forbidden framing trailers" {
+            assert_true(@icap.encode_chunks(b"x", trailers=[("Content-Length", "2")]) is Err(_))
+            assert_true(@icap.encode_chunks(b"x", trailers=[("X-Checksum", "value")]) is Ok(_))
           }
           EOF
           moon check --target all --deny-warn

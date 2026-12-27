@@ -9,7 +9,7 @@ pub(all) struct ServiceUri {
 
 ///|
 pub fn parse_uri(uri : String) -> Result[ServiceUri, ProtocolError] {
-  if !uri.has_prefix("icap://") || !safe_value(uri) {
+  if !uri.to_lower().has_prefix("icap://") || !safe_value(uri) {
     return Err(Malformed("expected icap:// URI", 0))
   }
   let chars = uri.to_array()
@@ -67,7 +67,9 @@ pub fn parse_uri(uri : String) -> Result[ServiceUri, ProtocolError] {
       if a[closing + 1] != ':' {
         return Err(Malformed("invalid host port separator", 7))
       }
-      match decimal(String::from_array(a[closing + 2:].to_owned())) {
+      let port_text = String::from_array(a[closing + 2:].to_owned())
+      match
+        (if port_text.is_empty() { Some(1344) } else { decimal(port_text) }) {
         Some(n) => port = n
         None => return Err(Malformed("invalid port", 7))
       }
@@ -79,7 +81,7 @@ pub fn parse_uri(uri : String) -> Result[ServiceUri, ProtocolError] {
     }
     host = parts[0]
     if parts.length() == 2 {
-      match decimal(parts[1]) {
+      match (if parts[1].is_empty() { Some(1344) } else { decimal(parts[1]) }) {
         Some(n) => port = n
         None => return Err(Malformed("invalid port", 7))
       }

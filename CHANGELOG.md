@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4 - 2026-12-27
+
+- Preserve advertised extension methods and match Transfer-* extensions consistently.
+- Reject opt-body in adaptation transactions and non-error HTTP satisfaction of REQMOD.
+- Respect max_chunk for initial Preview as well as continuation.
+- Accept empty URI ports and case-insensitive ICAP schemes.
+- Validate HTTP preparation and reject forbidden framing trailers in the public chunk writer.
+- Add eight paired standards regression groups and nine independent raw wire cases.
+- Repeat the eight regression groups against the publicly installed package.
+
 ## 0.1.3 - 2026-12-27
 
 - Enforce the whole-body budget before starting a Preview transaction.

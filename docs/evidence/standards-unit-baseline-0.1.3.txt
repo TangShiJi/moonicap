@@ -1,0 +1,14 @@
+  正在创建库 E:\desktop\大赛\moonicap\_build\native\debug\test\moonicap.whitebox_test.lib 和对象 E:\desktop\大赛\moonicap\_build\native\debug\test\moonicap.whitebox_test.exp
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:2 ("RFC 3507 allows advertised extension methods alongside core methods") failed: standard_review_wbtest.mbt:6:3-6:47@TangShiJi/moonicap FAILED: `false` is not true
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:10 ("transfer extensions match consistently independent of case") failed: standard_review_wbtest.mbt:15:3-15:49@TangShiJi/moonicap FAILED: `"complete" != "ignore"`
+diff:
+-"complete" +"ignore"
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:21 ("adaptation transactions reject OPTIONS body even with a valid ISTag") failed: standard_review_wbtest.mbt:25:5-25:125@TangShiJi/moonicap FAILED: `false` is not true
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:31 ("REQMOD may satisfy with HTTP error but cannot invent an HTTP success response") failed: standard_review_wbtest.mbt:36:5-36:73@TangShiJi/moonicap FAILED: `true != false`
+diff:
+-true +false
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:41 ("Preview initial emission respects a small configured chunk size") failed: standard_review_wbtest.mbt:43:3-43:40@TangShiJi/moonicap FAILED: `false` is not true
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:47 ("ICAP URI empty port denotes default port per RFC 3507 section 4.2") failed: standard_review_wbtest.mbt:48:3-48:71@TangShiJi/moonicap FAILED: `false` is not true
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:53 ("HTTP preparation rejects invalid start lines and malformed Connection tokens") failed: standard_review_wbtest.mbt:54:3-54:64@TangShiJi/moonicap FAILED: `false` is not true
+[TangShiJi/moonicap] test standard_review_wbtest.mbt:60 ("public chunk writer rejects forbidden framing trailers") failed: standard_review_wbtest.mbt:61:3-61:81@TangShiJi/moonicap FAILED: `false` is not true
+Total tests: 40, passed: 32, failed: 8.

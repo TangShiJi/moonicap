@@ -220,5 +220,65 @@
     "base64": "UkVRTU9EIGljYXA6Ly9hL3NjYW4gSUNBUC8xLjANCkhvc3Q6IGENCkhvc3Q6IGINCkVuY2Fwc3VsYXRlZDogbnVsbC1ib2R5PTANCg0K",
     "exit": 2,
     "wire_latin1": "REQMOD icap://a/scan ICAP/1.0\r\nHost: a\r\nHost: b\r\nEncapsulated: null-body=0\r\n\r\n"
+  },
+  {
+    "id": "uri-review-icap://a:/s",
+    "wire_latin1": "OPTIONS icap://a:/s ICAP/1.0\r\nHost: a\r\n\r\n",
+    "base64": "T1BUSU9OUyBpY2FwOi8vYTovcyBJQ0FQLzEuMA0KSG9zdDogYQ0KDQo=",
+    "exit": 0,
+    "method": "OPTIONS"
+  },
+  {
+    "id": "uri-review-icap://[::1]:/s",
+    "wire_latin1": "OPTIONS icap://[::1]:/s ICAP/1.0\r\nHost: a\r\n\r\n",
+    "base64": "T1BUSU9OUyBpY2FwOi8vWzo6MV06L3MgSUNBUC8xLjANCkhvc3Q6IGENCg0K",
+    "exit": 0,
+    "method": "OPTIONS"
+  },
+  {
+    "id": "uri-review-ICAP://a/s",
+    "wire_latin1": "OPTIONS ICAP://a/s ICAP/1.0\r\nHost: a\r\n\r\n",
+    "base64": "T1BUSU9OUyBJQ0FQOi8vYS9zIElDQVAvMS4wDQpIb3N0OiBhDQoNCg==",
+    "exit": 0,
+    "method": "OPTIONS"
+  },
+  {
+    "id": "uri-review-icap://a/s?mode=scan&x=%20",
+    "wire_latin1": "OPTIONS icap://a/s?mode=scan&x=%20 ICAP/1.0\r\nHost: a\r\n\r\n",
+    "base64": "T1BUSU9OUyBpY2FwOi8vYS9zP21vZGU9c2NhbiZ4PSUyMCBJQ0FQLzEuMA0KSG9zdDogYQ0KDQo=",
+    "exit": 0,
+    "method": "OPTIONS"
+  },
+  {
+    "id": "respmod-two-http-header-sections",
+    "wire_latin1": "RESPMOD icap://a/s ICAP/1.0\r\nHost: a\r\nEncapsulated: req-hdr=0, res-hdr=28, res-body=66\r\n\r\nGET /a HTTP/1.1\r\nHost: a\r\n\r\nHTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\n3\r\nabc\r\n0\r\n\r\n",
+    "base64": "UkVTUE1PRCBpY2FwOi8vYS9zIElDQVAvMS4wDQpIb3N0OiBhDQpFbmNhcHN1bGF0ZWQ6IHJlcS1oZHI9MCwgcmVzLWhkcj0yOCwgcmVzLWJvZHk9NjYNCg0KR0VUIC9hIEhUVFAvMS4xDQpIb3N0OiBhDQoNCkhUVFAvMS4xIDIwMCBPSw0KQ29udGVudC1MZW5ndGg6IDMNCg0KMw0KYWJjDQowDQoNCg==",
+    "exit": 0,
+    "body": "YWJj",
+    "method": "RESPMOD"
+  },
+  {
+    "id": "respmod-request-body-forbidden",
+    "wire_latin1": "RESPMOD icap://a/s ICAP/1.0\r\nHost: a\r\nEncapsulated: req-body=0\r\n\r\n0\r\n\r\n",
+    "base64": "UkVTUE1PRCBpY2FwOi8vYS9zIElDQVAvMS4wDQpIb3N0OiBhDQpFbmNhcHN1bGF0ZWQ6IHJlcS1ib2R5PTANCg0KMA0KDQo=",
+    "exit": 2
+  },
+  {
+    "id": "trailer-review-X-Checksum: value",
+    "wire_latin1": "ICAP/1.0 200 OK\r\nISTag: \"v1\"\r\nEncapsulated: res-body=0\r\n\r\n1\r\nx\r\n0\r\nX-Checksum: value\r\n\r\n",
+    "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtYm9keT0wDQoNCjENCngNCjANClgtQ2hlY2tzdW06IHZhbHVlDQoNCg==",
+    "exit": 0
+  },
+  {
+    "id": "trailer-review-Content-Length: 2",
+    "wire_latin1": "ICAP/1.0 200 OK\r\nISTag: \"v1\"\r\nEncapsulated: res-body=0\r\n\r\n1\r\nx\r\n0\r\nContent-Length: 2\r\n\r\n",
+    "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtYm9keT0wDQoNCjENCngNCjANCkNvbnRlbnQtTGVuZ3RoOiAyDQoNCg==",
+    "exit": 2
+  },
+  {
+    "id": "trailer-review-Host: injected",
+    "wire_latin1": "ICAP/1.0 200 OK\r\nISTag: \"v1\"\r\nEncapsulated: res-body=0\r\n\r\n1\r\nx\r\n0\r\nHost: injected\r\n\r\n",
+    "base64": "SUNBUC8xLjAgMjAwIE9LDQpJU1RhZzogInYxIg0KRW5jYXBzdWxhdGVkOiByZXMtYm9keT0wDQoNCjENCngNCjANCkhvc3Q6IGluamVjdGVkDQoNCg==",
+    "exit": 2
   }
 ]

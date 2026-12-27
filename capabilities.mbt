@@ -1,6 +1,7 @@
 ///|
 pub(all) struct Capabilities {
   methods : Array[Method]
+  extension_methods : Array[String]
   istag : String
   preview : Int32?
   max_connections : Int32?
@@ -46,14 +47,23 @@ pub fn capabilities(response : Message) -> Result[Capabilities, ProtocolError] {
     return Err(Malformed("missing Methods", 0))
   }
   let methods : Array[Method] = []
+  let extension_methods : Array[String] = []
   for name in verbs {
     let verb = match parse_method(name) {
       Some(Reqmod) => Reqmod
       Some(Respmod) => Respmod
-      _ => return Err(Malformed("Methods must list adaptation methods", 0))
+      _ => {
+        if name == "OPTIONS" || !token(name) {
+          return Err(Malformed("invalid advertised method", 0))
+        }
+        if !extension_methods.contains(name) {
+          extension_methods.push(name)
+        }
+        continue
+      }
     }
     if methods.contains(verb) {
-      return Err(Malformed("duplicate method", 0))
+      continue
     }
     methods.push(verb)
   }
@@ -97,6 +107,7 @@ pub fn capabilities(response : Message) -> Result[Capabilities, ProtocolError] {
   }
   Ok({
     methods,
+    extension_methods,
     istag,
     preview: numeric[0],
     max_connections: numeric[1],
@@ -136,7 +147,7 @@ pub fn Capabilities::transfer_mode(
       ("ignore", self.transfer_ignore),
       ("complete", self.transfer_complete),
     ] {
-    if group.contains(extension) {
+    if group.any(value => value.to_lower() == extension) {
       return name
     }
     if group.contains("*") {

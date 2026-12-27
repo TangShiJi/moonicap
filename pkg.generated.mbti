@@ -67,6 +67,7 @@ pub fn BodyKind::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Capabilities {
   methods : Array[Method]
+  extension_methods : Array[String]
   istag : String
   preview : Int32?
   max_connections : Int32?

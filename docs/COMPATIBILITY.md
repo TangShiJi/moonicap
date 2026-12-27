@@ -33,3 +33,7 @@ CI 使用发行版 c-icap 0.5.10 的 echo 服务和真实 TCP 连接；Python �
 ## 0.1.3 资源边界补充
 
 `max_body` 约束整个上传正文，不能通过较小 Preview 绕过；恰好达到上限可接受，超出在创建会话时拒绝。续传单块上限取 `min(8192, max_chunk)`，例如剩余 `bcdef`、上限 2 时发出长度 2、2、1 的三个块。宿主续传写失败立即返回错误，不继续读响应或返回放行。
+
+## 0.1.4
+
+[RFC 3507 review, URI restrictions, extension methods, tolerant framing, and contextual validation](STANDARD_REVIEW.md). `Capabilities.extension_methods` retains unsupported method names without promising their execution.
