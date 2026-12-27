@@ -19,7 +19,7 @@ jobs:
           cd "$RUNNER_TEMP/moonicap-consumer"
           moon new . --user external-check --name consumer
           moon add TangShiJi/moonicap@0.1.4
-          mkdir verify
+          mkdir verify standards
           cat > verify/moon.pkg <<'EOF'
           import { "TangShiJi/moonicap" @icap }
           pkgtype(kind: "executable")
@@ -46,7 +46,10 @@ jobs:
             println("public MoonICAP installation and preview transaction passed")
           }
           EOF
-          cat > verify/standard_test.mbt <<'EOF'
+          cat > standards/moon.pkg <<'EOF'
+          import { "TangShiJi/moonicap" @icap } for "test"
+          EOF
+          cat > standards/standard_test.mbt <<'EOF'
           ///|
           test "RFC 3507 allows advertised extension methods alongside core methods" {
             let response = @icap.message(Response(200, "OK"), headers=[
@@ -84,7 +87,7 @@ jobs:
 
           ///|
           test "adaptation transactions reject OPTIONS body even with a valid ISTag" {
-            for verb in [Reqmod, Respmod] {
+            for verb in [@icap.Reqmod, @icap.Respmod] {
               let session = @icap.new_session(
                 @icap.message(Request(verb, "icap://a/s"), headers=[("Host", "a")]),
               ).unwrap()
