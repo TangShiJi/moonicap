@@ -11,12 +11,14 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Record consumer compiler
+        run: moon version --all
       - name: Install public package without checking out source
         run: |
           mkdir "$RUNNER_TEMP/moonicap-consumer"
           cd "$RUNNER_TEMP/moonicap-consumer"
           moon new . --user external-check --name consumer
-          moon add TangShiJi/moonicap@0.1.2
+          moon add TangShiJi/moonicap@0.1.3
           mkdir verify
           cat > verify/moon.pkg <<'EOF'
           import { "TangShiJi/moonicap" @icap }
@@ -37,6 +39,10 @@ jobs:
             let caps = @icap.capabilities(@icap.message(Response(200,"OK"),headers=[("Methods","REQMOD"),("Methods","RESPMOD"),("ISTag","\"\"")])).unwrap()
             assert_eq(caps.methods.length(),2)
             assert_true(@icap.decode(b"ICAP/1.0 200 OK\r\nISTag: \"a\"b\"\r\nEncapsulated: null-body=0\r\n\r\n") is Err(_))
+            assert_true(@icap.new_session(request, preview=Some(1), bounds=@icap.limits(max_body=5)) is Err(LimitExceeded(_)))
+            let bounded = @icap.new_session(request, preview=Some(1), bounds=@icap.limits(max_body=6,max_chunk=2)).unwrap()
+            ignore(bounded.start().unwrap())
+            assert_eq(bounded.receive(b"ICAP/1.0 100 Continue\r\n\r\n").unwrap(),[Send(b"2\r\nbc\r\n2\r\nde\r\n1\r\nf\r\n0\r\n\r\n")])
             println("public MoonICAP installation and preview transaction passed")
           }
           EOF

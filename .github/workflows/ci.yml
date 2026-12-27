@@ -18,9 +18,14 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - run: moon version --all
+      - name: Enforce December compiler minimum
+        run: |
+          python scripts/test_toolchain.py
+          python scripts/check_toolchain.py --report _build/toolchain.json
       - run: moon fmt --check
       - run: moon check --target all --deny-warn
       - run: moon test --target all --deny-warn
+      - run: moon test --target all --release --deny-warn
       - run: moon build --target native --release cmd/main
       - name: Runnable downstream scenarios
         run: |
@@ -52,3 +57,4 @@ jobs:
             _build/cicap-interop.json
             _build/c-icap.log
             _build/wire-acceptance.json
+            _build/toolchain.json

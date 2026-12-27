@@ -4,10 +4,14 @@
 
 [![CI](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml/badge.svg)](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml)
 
+## 工具链要求
+
+需要 `moonc >= 1.0.0-rc3`；本轮使用 `moonc v1.0.0-rc3+59b6157b9` 验证。先执行 `moon version --all` 和 `python scripts/check_toolchain.py`。官方安装方式见 [下载页](https://www.moonbitlang.com/download/)，旧编译器须先升级。CI 与发布流程会拒绝低于下限的编译器。
+
 ## 安装与最小使用
 
 ```bash
-moon add TangShiJi/moonicap@0.1.2
+moon add TangShiJi/moonicap@0.1.3
 ```
 
 在使用方 moon.pkg 中导入 `"TangShiJi/moonicap" @icap`：
@@ -42,6 +46,8 @@ MoonBit 原生 ICAP/1.0 协议编解码、OPTIONS 协商与 Preview 客户端交
 
 标准基准：[RFC 3507](https://www.rfc-editor.org/rfc/rfc3507.html)。第三方扩展 ICAP 206 不作为 RFC 3507 能力承诺。网络、TLS、身份认证策略、杀毒判定及流式磁盘存储由宿主处理。解码器为有上限的整报文缓冲，不宣称恒定内存或无限文件吞吐。完整兼容边界和已验证范围将随验收记录列明。
 
+0.1.3 修复：完整正文预算在 Preview 截断前检查；100 Continue 后的续传也遵守配置的分块上限。详见 [12月截止前核查](docs/DECEMBER_FINAL_REVIEW.md)。
+
 ## 开发与复现
 
 ```bash
@@ -61,7 +67,7 @@ moon run --target native examples/proxy_response
 moon run --target native examples/service_options
 ```
 
-29 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
+32 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
 
 [兼容与资源边界](docs/COMPATIBILITY.md)、[九项验收](docs/ACCEPTANCE.md)、[性能基线](docs/BENCHMARKS.md)、[发布证据](https://github.com/TangShiJi/moonicap/blob/main/docs/RELEASE_EVIDENCE.md)。安装成功必须由公开包和不检出源码的消费者共同验证。
 

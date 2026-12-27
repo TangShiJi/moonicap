@@ -56,6 +56,10 @@ pub fn new_session(
   if preview is Some(n) && (n < 0 || n > bounds.max_body) {
     return Err(LimitExceeded("invalid preview size"))
   }
+  // The budget applies to the complete transaction, not just its preview.
+  if request.body.length() > bounds.max_body {
+    return Err(LimitExceeded("body length"))
+  }
   if verb == Options && preview is Some(_) {
     return Err(Malformed("OPTIONS cannot use Preview", 0))
   }
@@ -151,7 +155,16 @@ fn ClientSession::handle(
       return Err(Malformed("100 Continue outside unfinished preview", 0))
     }
     self.phase = FinalWait
-    match encode_chunks(self.remaining, trailers=self.original.trailers) {
+    match
+      encode_chunks(
+        self.remaining,
+        chunk_size=if self.decoder.bounds.max_chunk < 8192 {
+          self.decoder.bounds.max_chunk
+        } else {
+          8192
+        },
+        trailers=self.original.trailers,
+      ) {
       Ok(wire) => {
         self.remaining = b""
         return Ok(Send(wire))

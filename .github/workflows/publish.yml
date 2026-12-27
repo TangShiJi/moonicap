@@ -15,6 +15,7 @@ jobs:
       - name: Verify release
         run: |
           python scripts/check_license_notices.py
+          python scripts/check_toolchain.py
           moon fmt --check
           moon check --target all --deny-warn
           moon test --target all --deny-warn

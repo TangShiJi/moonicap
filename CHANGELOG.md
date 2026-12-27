@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 - 2026-12-27
+
+- Enforce the whole-body budget before starting a Preview transaction.
+- Respect the configured maximum chunk size when sending the continuation.
+- Add three resource-boundary and host-failure tests; reproduce two failures before fixing them.
+- Verify with moonc 1.0.0-rc3 and add a compiler minimum gate to CI and publication.
+- Run debug and release tests for all four targets in CI.
+
 ## 0.1.2 - 2026-12-07
 
 - Fix legal repeated list headers losing later method capabilities and accept empty quoted ISTag values.

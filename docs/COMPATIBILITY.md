@@ -29,3 +29,7 @@
 CI 使用发行版 c-icap 0.5.10 的 echo 服务和真实 TCP 连接；Python 仅担当 socket/进程宿主，报文、chunk continuation 和响应解释由 MoonBit CLI 执行。9 例包括所有字节值、NUL、0xFF、CRLF 的二进制往返。它证明与该独立服务的这些场景互通，不能替代与所有杀毒厂商的认证集成。三个 MoonBit 示例及客户端状态机单元测试另行验证公开 SDK。
 
 参考规范：https://www.rfc-editor.org/rfc/rfc3507.html 。c-icap 作为外部进程测试服务，不复制或链接其实现；以其上游和系统包版权说明为准。
+
+## 0.1.3 资源边界补充
+
+`max_body` 约束整个上传正文，不能通过较小 Preview 绕过；恰好达到上限可接受，超出在创建会话时拒绝。续传单块上限取 `min(8192, max_chunk)`，例如剩余 `bcdef`、上限 2 时发出长度 2、2、1 的三个块。宿主续传写失败立即返回错误，不继续读响应或返回放行。
