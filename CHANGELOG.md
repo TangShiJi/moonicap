@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 - 2026-12-27
+
+- Add decode_required_headers for explicitly checking RFC 3507 mandatory headers while preserving interoperable decoding.
+- Add transaction CLI replay to drive ClientSession on actual c-icap TCP traffic; retain the independent codec checks.
+- Add 17 CLI black-box checks, malformed IPv6 literal rejection, and three new core regression groups.
+- Return declared CLI errors for malformed URIs and argument counts rather than panicking.
+- Preserve the Sans-I/O library scope and publish the new API for external consumers.
+
 ## 0.1.4 - 2026-12-27
 
 - Preserve advertised extension methods and match Transfer-* extensions consistently.

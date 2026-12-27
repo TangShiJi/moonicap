@@ -10,6 +10,8 @@ pub fn capabilities(Message) -> Result[Capabilities, ProtocolError]
 
 pub fn decode(Bytes, bounds? : Limits) -> Result[Decoded, ProtocolError]
 
+pub fn decode_required_headers(Bytes, bounds? : Limits) -> Result[Decoded, ProtocolError]
+
 pub fn encode(Message, bounds? : Limits, chunk_size? : Int32) -> Result[Bytes, ProtocolError]
 
 pub fn encode_chunks(Bytes, chunk_size? : Int32, ieof? : Bool, trailers? : Array[(String, String)]) -> Result[Bytes, ProtocolError]

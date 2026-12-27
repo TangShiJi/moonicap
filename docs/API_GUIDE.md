@@ -7,6 +7,7 @@
 | message / Message | 组合起始行、外层头、可选 HTTP 头、Bytes 正文、body_kind 与 trailers；构造不是验证，发送须经 encode 或 ClientSession |
 | encode | 检查结构与预算，返回完整 ICAP Bytes；HTTP 部分必须符合 Encapsulated 对应布局，不自动修复无效请求 |
 | decode | 返回 Message 和 consumed；Incomplete 表示当前字节不足，Malformed 表示语法/结构错误，LimitExceeded 表示超预算。成功只消耗一条报文 |
+| decode_required_headers | 在 decode 上额外要求 Encapsulated、响应 ISTag；不证明所有 RFC 条款或当前方法的事务语义 |
 | new_decoder / Decoder.push | 处理任意分片和拼接，返回零至多条消息；pending_bytes 是尚未构成消息的原始字节数 |
 | Decoder.finish | 输入真正结束后调用；有残留半条消息返回 Incomplete，失败后的解码器需重建 |
 | new_session | 仅接受请求；库管理 Preview/Allow，调用方不得再手工塞 Preview 或 ieof。正文预算约束整个原文 |

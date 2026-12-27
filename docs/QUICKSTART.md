@@ -4,7 +4,7 @@
 
 ```sh
 moon new . --user example --name icap_demo
-moon add TangShiJi/moonicap@0.1.4
+moon add TangShiJi/moonicap@0.1.5
 ```
 
 新建 `verify` 目录，创建两个文件。`verify/moon.pkg` 内容：

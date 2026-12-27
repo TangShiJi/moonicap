@@ -1,5 +1,7 @@
 # MoonICAP
 
+验收复现入口：[检查步骤、扣分风险与本轮补强](docs/REVIEW_GUIDE.md)。评分权重仅为内部推测，具体工作以可运行行为和实际发布记录为准。
+
 Latest review: [RFC 3507 compatibility and public installation](docs/STANDARD_REVIEW.md). 45 independent wire cases; historical failures and fixes are retained in the evidence reports.
 
 [![CI](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml/badge.svg)](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml)
@@ -13,7 +15,7 @@ Latest review: [RFC 3507 compatibility and public installation](docs/STANDARD_RE
 ## 安装与最小使用
 
 ```bash
-moon add TangShiJi/moonicap@0.1.4
+moon add TangShiJi/moonicap@0.1.5
 ```
 
 在使用方 moon.pkg 中导入 `"TangShiJi/moonicap" @icap`：
@@ -70,13 +72,15 @@ moon run --target native cmd/main -- options icap://localhost:1344/echo
 
 CLI 使用 Base64 输入输出保留二进制字节，decode 返回状态、正文 Base64 和消费字节数；输入不足退出 3，非法报文退出 2。Python 验证宿主仅用于本地网络互操作，不进入核心运行依赖。
 
+`decode-required` 额外检查 RFC 3507 的 Encapsulated 和响应 ISTag 必需头；不代替方法相关事务校验。`transaction` 可向 socket 宿主输出 ClientSession 的实际发送动作和终态；CI 另用八个真实 TCP 场景验证此路径，原九个编解码互操作场景继续保留。
+
 ```bash
 moon run --target native examples/upload_scan
 moon run --target native examples/proxy_response
 moon run --target native examples/service_options
 ```
 
-40 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
+43 个测试在四目标分别执行；另有 512 个确定性畸形输入、有效报文单字节变异、全部拆分位置及 c-icap 真实互操作。独立服务安装、日志和九场景报告见 CI 产物。测试数量不代替行为验收。
 
 [兼容与资源边界](docs/COMPATIBILITY.md)、[九项验收](docs/ACCEPTANCE.md)、[性能基线](docs/BENCHMARKS.md)、[发布证据](https://github.com/TangShiJi/moonicap/blob/main/docs/RELEASE_EVIDENCE.md)。安装成功必须由公开包和不检出源码的消费者共同验证。
 

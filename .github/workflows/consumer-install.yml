@@ -18,7 +18,7 @@ jobs:
           mkdir "$RUNNER_TEMP/moonicap-consumer"
           cd "$RUNNER_TEMP/moonicap-consumer"
           moon new . --user external-check --name consumer
-          moon add TangShiJi/moonicap@0.1.4
+          moon add TangShiJi/moonicap@0.1.5
           mkdir verify standards
           cat > verify/moon.pkg <<'EOF'
           import { "TangShiJi/moonicap" @icap }
@@ -43,6 +43,8 @@ jobs:
             let bounded = @icap.new_session(request, preview=Some(1), bounds=@icap.limits(max_body=6,max_chunk=2)).unwrap()
             ignore(bounded.start().unwrap())
             assert_eq(bounded.receive(b"ICAP/1.0 100 Continue\r\n\r\n").unwrap(),[Send(b"2\r\nbc\r\n2\r\nde\r\n1\r\nf\r\n0\r\n\r\n")])
+            assert_true(@icap.decode_required_headers(b"ICAP/1.0 100 Continue\r\n\r\n") is Err(_))
+            assert_true(@icap.decode_required_headers(b"ICAP/1.0 204 No Content\r\nISTag: \"v1\"\r\nEncapsulated: null-body=0\r\n\r\n") is Ok(_))
             println("public MoonICAP installation and preview transaction passed")
           }
           EOF

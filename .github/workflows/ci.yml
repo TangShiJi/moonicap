@@ -30,6 +30,7 @@ jobs:
       - run: moon test --target all --deny-warn
       - run: moon test --target all --release --deny-warn
       - run: moon build --target native --release cmd/main
+      - run: python scripts/check_cli.py --cli _build/native/release/build/cmd/main/main.exe
       - run: moon run --target native examples/upload_scan
       - run: moon run --target native examples/proxy_response
       - run: moon run --target native examples/service_options
@@ -53,6 +54,7 @@ jobs:
       - run: moon test --target all --deny-warn
       - run: moon test --target all --release --deny-warn
       - run: moon build --target native --release cmd/main
+      - run: python scripts/check_cli.py --cli _build/native/release/build/cmd/main/main.exe
       - name: Runnable downstream scenarios
         run: |
           moon run --target native examples/upload_scan
@@ -74,6 +76,7 @@ jobs:
           CLI=$(find _build/native/release/build/cmd/main -type f -executable -name '*.exe' | head -1)
           python scripts/check_wire_corpus.py --cli "$CLI"
           python scripts/interop_cicap.py --cli "$CLI" || { cat _build/c-icap.log; sudo tail -100 /var/log/c-icap/server.log || true; exit 1; }
+          python scripts/interop_session.py --cli "$CLI"
       - name: Upload independent results
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,3 +87,5 @@ jobs:
             _build/c-icap.log
             _build/wire-acceptance.json
             _build/toolchain.json
+            _build/cli-contract.json
+            _build/cicap-session-interop.json
