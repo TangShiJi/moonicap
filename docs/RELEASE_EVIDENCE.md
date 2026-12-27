@@ -1,5 +1,15 @@
 # 验收、发布与许可修复证据
 
+## 0.1.3 截止前复核（2026-12-27）
+
+- 发布源码树：GitHub `862e0b6556ba260e52c6df7eeead00cbd593080d`，tree `85ebc64757f72ee9110ea6d820693343bf72f6e1`。本地正常 Git 推送遇连接重置后，经 GitHub Git Data API 保留两次变更及父提交上传；核对本地与远端树完全相同。
+- 编译器：`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`。本地四目标 debug/release 每目标 32 项通过，三个示例通过，36 条原始 wire 测试零失败，MIT 通知检查通过。
+- [CI 52081963927](https://github.com/TangShiJi/moonicap/actions/runs/52081963927) 成功；包含编译器门禁、检查、构建、四目标 debug/release 测试、示例和独立 c-icap 九场景。原始报告保存为 `evidence/toolchain-0.1.3.json`、`evidence/wire-acceptance-0.1.3.json`、`evidence/cicap-interop-0.1.3.json`。
+- 执行 `moon publish` 返回 200；随后公开注册中心 [0.1.3 manifest](https://mooncakes.io/api/v0/manifest/TangShiJi/moonicap@0.1.3) 返回 `build_status=success`、`yanked=false`，原始快照见 `evidence/mooncakes-0.1.3.json`。本次使用本地已有凭据发布，未创建新的 GitHub Secret。
+- [外部消费者 52082039058](https://github.com/TangShiJi/moonicap/actions/runs/52082039058) 成功：不检出源码，直接安装 0.1.3，四目标检查，运行 Preview/100/后缀续传/204、合法/非法 ISTag 以及新增的完整正文预算和小分块续传断言。Windows 上的独立临时模块也从注册中心安装后运行成功；均无本地 path 引用。
+- 分发包复查排除 Python 缓存，保留 LICENSE、NOTICE 和 GitHub MIT 授权原文。协议公开 API 未变（生成接口只有新工具链的文件头变化）。历史证据不覆盖或删除。
+- [最终九项核查](DECEMBER_FINAL_REVIEW.md) 对应本次赛事指南；最终是否通过由主办方按截止快照评定。
+
 ## 0.1.2 最终验收强化（2026-12-07）
 
 - 发布源码 `6f9ca8caf1b7af09b2a89ebed1fcd01ce0aebd74`；[CI 47776730806](https://github.com/TangShiJi/moonicap/actions/runs/47776730806) 成功，包含四目标各 29 项测试、三个示例、36 条独立原始报文、独立 c-icap 九场景与 MIT 通知检查。
