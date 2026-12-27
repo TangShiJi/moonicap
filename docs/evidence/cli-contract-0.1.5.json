@@ -1,0 +1,74 @@
+{
+  "checks": 17,
+  "passed": 17,
+  "results": [
+    {
+      "command": "(empty)",
+      "exit": 2
+    },
+    {
+      "command": "options",
+      "exit": 2
+    },
+    {
+      "command": "preview",
+      "exit": 2
+    },
+    {
+      "command": "request",
+      "exit": 2
+    },
+    {
+      "command": "preview",
+      "exit": 2
+    },
+    {
+      "command": "request",
+      "exit": 2
+    },
+    {
+      "command": "decode",
+      "exit": 2
+    },
+    {
+      "command": "decode",
+      "exit": 0
+    },
+    {
+      "command": "decode-required",
+      "exit": 2
+    },
+    {
+      "command": "decode-required",
+      "exit": 0
+    },
+    {
+      "command": "transaction",
+      "exit": 0
+    },
+    {
+      "command": "transaction",
+      "exit": 0
+    },
+    {
+      "command": "transaction",
+      "exit": 0
+    },
+    {
+      "command": "transaction",
+      "exit": 0
+    },
+    {
+      "command": "transaction",
+      "exit": 2
+    },
+    {
+      "command": "transaction",
+      "exit": 2
+    },
+    {
+      "command": "transaction",
+      "exit": 2
+    }
+  ]
+}

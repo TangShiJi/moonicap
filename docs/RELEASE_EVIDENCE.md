@@ -1,5 +1,15 @@
 # 验收、发布与许可修复证据
 
+## 0.1.5 按验收风险补强（2026-12-27）
+
+- 源码 `abc55b503f5d9cb7451352a2a16854ce449a11eb`。内部评分假设与明确的官方规则分开记录于 REVIEW_GUIDE.md，没有将权重或项目分数冒称为官方结果。
+- 四目标 debug/release 每目标 43 项核心测试通过；45 条独立 wire 语料零失败；CLI 新增 17 项黑盒合同检查，通过正常退出码验证坏输入而非把崩溃计作拒绝。`decode_required_headers` 明确只追加 RFC 必需头检查，不取代完整事务语义或声明严格实现全部 RFC。
+- [本轮 CI 52124351782](https://github.com/TangShiJi/moonicap/actions/runs/52124351782) 的 Linux 与 Windows 任务已成功。Linux 原九场景 codec 验证之外，新增八场景直接将 c-icap TCP 响应送入 MoonBit ClientSession，以其动作发送续传并检查最终结果。报告分别为 evidence/cicap-interop-0.1.5.json、evidence/cicap-session-interop-0.1.5.json；CLI、wire、工具链报告亦保留。
+- 公开 [0.1.5 manifest](https://mooncakes.io/api/v0/manifest/TangShiJi/moonicap@0.1.5) 实测 `build_status=success`、`yanked=false`。发布后 [外部消费者 52124423129](https://github.com/TangShiJi/moonicap/actions/runs/52124423129) 成功，含四目标各 8 项回归、完整事务及新增必需头 API 断言；不检出协议源码。Windows 独立临时消费者也成功安装和运行。
+- 注册中心安装包中的根目录 12 个生产 MoonBit 文件与当前实现换行归一化后逐一相同，见 evidence/installed-source-0.1.5.json；避免仅上传 GitHub、遗漏发布新实现。
+- 上一轮文档提交对应的 CI 52086199773 中 macOS 任务被取消，整次运行未成功；Linux/Windows 成功。记录保留，不将“曾经三宿主通过”当作所有后续版本均通过。本轮 macOS 是否成功以该工作流和追加的 jobs 状态为准，不预填结果。
+- 主库仍为传输无关客户端协议引擎；CLI 累计字节重放仅是小规模验证适配器，八个 echo 场景不证明真实杀毒引擎结果、厂商认证或生产吞吐。README、教程及申报书的安装版本已同步到 0.1.5。
+
 ## 对照参照项目的工程交付复核（2026-12-27）
 
 - [完整对照报告](REFERENCE_COMPARISON.md) 固定参照 abc2midi 的 `316a1e7c4390df7617de634b6dbe50d93ce9af64`；已查看 README、模块与目录、AST/错误模型、算术 API 合同及 CI，未复制其实现或音乐素材。参照的注册中心与 CI 事实保存于 evidence/reference-abc2midi.json；不据此伪造赛事分数或算法完整正确性的结论。

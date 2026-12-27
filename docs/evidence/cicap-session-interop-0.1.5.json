@@ -1,0 +1,61 @@
+{
+  "cases": 8,
+  "results": [
+    {
+      "method": "REQMOD",
+      "preview": null,
+      "result": "adapted",
+      "continuations": 0,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "REQMOD",
+      "preview": 0,
+      "result": "adapted",
+      "continuations": 1,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "REQMOD",
+      "preview": 3,
+      "result": "adapted",
+      "continuations": 1,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "REQMOD",
+      "preview": 1031,
+      "result": "unchanged",
+      "continuations": 0,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "RESPMOD",
+      "preview": null,
+      "result": "adapted",
+      "continuations": 0,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "RESPMOD",
+      "preview": 0,
+      "result": "adapted",
+      "continuations": 1,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "RESPMOD",
+      "preview": 3,
+      "result": "adapted",
+      "continuations": 1,
+      "binary_bytes": 1031
+    },
+    {
+      "method": "RESPMOD",
+      "preview": 1031,
+      "result": "unchanged",
+      "continuations": 0,
+      "binary_bytes": 1031
+    }
+  ]
+}
