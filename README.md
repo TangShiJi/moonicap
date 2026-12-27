@@ -4,6 +4,8 @@ Latest review: [RFC 3507 compatibility and public installation](docs/STANDARD_RE
 
 [![CI](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml/badge.svg)](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml)
 
+主办方参照项目的工程对照、差距和补齐结果见 [abc2midi 对照自查](docs/REFERENCE_COMPARISON.md)。CI 覆盖 Linux、macOS、Windows 宿主；四编译目标与宿主操作系统分开核对。
+
 ## 工具链要求
 
 需要 `moonc >= 1.0.0-rc3`；本轮使用 `moonc v1.0.0-rc3+59b6157b9` 验证。先执行 `moon version --all` 和 `python scripts/check_toolchain.py`。官方安装方式见 [下载页](https://www.moonbitlang.com/download/)，旧编译器须先升级。CI 与发布流程会拒绝低于下限的编译器。

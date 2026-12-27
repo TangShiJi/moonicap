@@ -1,5 +1,13 @@
 # 验收、发布与许可修复证据
 
+## 对照参照项目的工程交付复核（2026-12-27）
+
+- [完整对照报告](REFERENCE_COMPARISON.md) 固定参照 abc2midi 的 `316a1e7c4390df7617de634b6dbe50d93ce9af64`；已查看 README、模块与目录、AST/错误模型、算术 API 合同及 CI，未复制其实现或音乐素材。参照的注册中心与 CI 事实保存于 evidence/reference-abc2midi.json；不据此伪造赛事分数或算法完整正确性的结论。
+- 新增 macOS/Windows 自动验证，[三宿主 CI 52085320087](https://github.com/TangShiJi/moonicap/actions/runs/52085320087) 全部成功，对应源码 `051254edc471cd3ae0629cda2961baf648e36319`。两个新增宿主均完成版本、许可、格式、四目标检查、debug/release 测试、native CLI 构建和三个运行示例；Linux 继续独立服务互操作。jobs 状态见 evidence/portable-hosts-review.json。
+- [QUICKSTART.md](QUICKSTART.md) 的两个文件已在独立消费者模块中实际运行，依赖为公开 0.1.4，无本地 path：四目标检查成功，输出并断言完整 Preview/100/后缀/204 路径。[API_GUIDE.md](API_GUIDE.md) 补充输入、输出、状态、错误与宿主责任。
+- 使用 rc3 在 Windows 重新测量旧基准的同一工作负载；五次样本和计时边界见 BENCHMARKS.md 及 evidence/benchmark-review-0.1.4.json，不与参照音乐软件比较吞吐，也不把旧数字描述为当前结果。
+- 本轮未修改协议实现，公开版本仍是 0.1.4；之前的公开包、安装、40 项/目标核心测试及 45 条独立报文证据继续有效。
+
 ## 0.1.4 标准边界与公开消费者复核（2026-12-27）
 
 - 协议修复源码 `f3719e3c37b49a9810c1fbea083c0a5940501210`；后续消费者验证配置修复 `e9ab2b799b9a2733b287790c8780b92feca762a3`，后者不改变发布包中的协议实现。[标准复核](STANDARD_REVIEW.md) 列出条款、行为边界及原问题。
