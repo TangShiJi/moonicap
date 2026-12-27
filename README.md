@@ -32,6 +32,8 @@ let actions = client.receive(b"ICAP/1.0 100 Continue\r\n\r\n").unwrap()
 
 也可使用 `exchange(request, read, write, preview=Some(4))`，由读写回调接入宿主连接并执行完整交互。超时/读写错误通过 Result 传播；不得默认为扫描通过。
 
+调用顺序、状态和错误处理约定见 [API 接入说明](docs/API_GUIDE.md)。
+
 MoonBit 原生 ICAP/1.0 协议编解码、OPTIONS 协商与 Preview 客户端交互引擎。面向上传扫描、HTTP 请求过滤和响应内容适配；接入符合 RFC 3507 的适配服务。它不提供杀毒引擎，也不会将服务器返回 204 直接解释为“文件安全”。
 
 核心库与传输分离：调用方负责 TCP/TLS、超时与重连，库负责字节边界、封装偏移、chunked body、Preview/100/204 状态和错误。通过 bytes API 可接入 MoonBit 原生服务器或 Wasm 宿主。
@@ -52,11 +54,14 @@ MoonBit 原生 ICAP/1.0 协议编解码、OPTIONS 协商与 Preview 客户端交
 
 ## 开发与复现
 
+希望直接体验公开包，可先运行 [新建消费者的完整教程](docs/QUICKSTART.md)，无需克隆本仓库。教程中的响应是显式模拟输入；独立 c-icap 网络验证另在 CI 执行。
+
 ```bash
 moon info
 moon fmt --check
 moon check --target all --deny-warn
 moon test --target all --deny-warn
+moon test --target all --release --deny-warn
 moon build --target native --release cmd/main
 moon run --target native cmd/main -- options icap://localhost:1344/echo
 ```

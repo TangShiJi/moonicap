@@ -7,6 +7,32 @@ on:
 permissions:
   contents: read
 jobs:
+  portable-hosts:
+    name: Portable SDK (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+        with:
+          version: latest
+      - run: moon version --all
+      - run: python scripts/check_toolchain.py
+      - run: python scripts/check_license_notices.py
+      - run: moon fmt --check
+      - run: moon check --target all --deny-warn
+      - run: moon test --target all --deny-warn
+      - run: moon test --target all --release --deny-warn
+      - run: moon build --target native --release cmd/main
+      - run: moon run --target native examples/upload_scan
+      - run: moon run --target native examples/proxy_response
+      - run: moon run --target native examples/service_options
   verify:
     runs-on: ubuntu-latest
     steps:
