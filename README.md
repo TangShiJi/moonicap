@@ -1,6 +1,6 @@
 # MoonICAP
 
-本次验收强化：[双向正确性与基线对照](docs/FINAL_ACCEPTANCE.md)。45 条独立原始报文同时检验合法接受和违规拒绝，记录 0.1.1 的八个不符以及本版修复结果；CI 每次执行并保留报告。
+Latest review: [RFC 3507 compatibility and public installation](docs/STANDARD_REVIEW.md). 45 independent wire cases; historical failures and fixes are retained in the evidence reports.
 
 [![CI](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml/badge.svg)](https://github.com/TangShiJi/moonicap/actions/workflows/ci.yml)
 

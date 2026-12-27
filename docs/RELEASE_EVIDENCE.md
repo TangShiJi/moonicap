@@ -1,5 +1,17 @@
 # 验收、发布与许可修复证据
 
+## 0.1.4 标准边界与公开消费者复核（2026-12-27）
+
+- 协议修复源码 `f3719e3c37b49a9810c1fbea083c0a5940501210`；后续消费者验证配置修复 `e9ab2b799b9a2733b287790c8780b92feca762a3`，后者不改变发布包中的协议实现。[标准复核](STANDARD_REVIEW.md) 列出条款、行为边界及原问题。
+- 修复前八组新增测试全部失败，保留 `evidence/standards-unit-baseline-0.1.3.txt`；修复后四目标 debug/release 每目标 40 项通过。新增九条独立报文后共 45 条，0.1.3 CLI 有 3 个不符，0.1.4 为 0，旧报告没有覆盖删除。
+- [最新 CI 52083980451](https://github.com/TangShiJi/moonicap/actions/runs/52083980451) 成功；对应源码的首轮 [CI 52083800446](https://github.com/TangShiJi/moonicap/actions/runs/52083800446) 也成功。后者原始产物保存为 `evidence/cicap-interop-0.1.4.json`（9 场景）、`evidence/wire-acceptance-0.1.4.json`（45 条）、`evidence/toolchain-0.1.4.json`（rc3）。
+- `moon publish` 返回 200 后，另核实 [公开包 manifest](https://mooncakes.io/api/v0/manifest/TangShiJi/moonicap@0.1.4) 为 `version=0.1.4`、`build_status=success`、`yanked=false`；原始快照保留于 `evidence/mooncakes-0.1.4.json`。不把上传请求成功当成公开构建或安装成功。
+- [外部安装 52083980732](https://github.com/TangShiJi/moonicap/actions/runs/52083980732) 成功：不检出本仓库，临时新模块从注册中心下载 0.1.4，四目标各 8 项实际消费者回归全部通过，并运行 Preview/100/仅续传后缀/204 完整交互、资源预算及合法/非法 ISTag 检查。Windows 本地独立模块亦通过同样四目标各 8 项测试，无 path 依赖。
+- 首次外部验证 [52083847970](https://github.com/TangShiJi/moonicap/actions/runs/52083847970) 因验证工程的枚举引用缺少类型限定而失败，记录保留。后续将测试移至独立 library、使用 test 专用依赖并限定枚举，最终远程通过；没有把最初失败的测试称为通过，也没有通过忽略警告绕过检查。
+- 检查/构建/测试、三示例、包分发内容及 MIT 通知守卫继续通过；公开 API 新增 `Capabilities.extension_methods`，直接构造此结构的调用方需补字段。其他函数签名不变。
+- 从全新消费者的注册中心依赖目录逐文件核对根目录 11 个生产 `.mbt`（排除测试），Windows 换行归一化后与当前源码全部相同，校验记录见 `evidence/installed-source-0.1.4.json`，避免 GitHub 已修而发布包仍是旧实现。
+- 宽容行为（例如某些响应允许省略 framing）及 userinfo、扩展方法、206 等边界明确写入 STANDARD_REVIEW.md；decode 的成功不是完整事务通过。以上是技术自查与实际发布证据，不代表主办方验收承诺。
+
 ## 0.1.3 截止前复核（2026-12-27）
 
 - 发布源码树：GitHub `862e0b6556ba260e52c6df7eeead00cbd593080d`，tree `85ebc64757f72ee9110ea6d820693343bf72f6e1`。本地正常 Git 推送遇连接重置后，经 GitHub Git Data API 保留两次变更及父提交上传；核对本地与远端树完全相同。
