@@ -1,26 +1,22 @@
-MoonICAP - original MoonBit implementation by TangShiJi, 2026.
-Original protocol code: Apache License 2.0 (LICENSE).
+MoonICAP
+Copyright 2026 TangShiJi.
+Original MoonBit protocol implementation: Apache License 2.0 (LICENSE).
 
-Third-party code sample: .github/workflows/copilot-setup-steps.yml is adapted
-from GitHub Docs, including explanatory comments. That workflow file is
-distributed under MIT, with the complete GitHub copyright, permission and
-disclaimer notice embedded in its header and reproduced verbatim in
-LICENSES/GitHubDocs-MIT.txt. It is not represented as solely original code.
-Copyright 2026 GitHub.
-Source article:
+Third-party code sample:
+.github/workflows/copilot-setup-steps.yml is adapted from GitHub Docs and
+distributed under MIT. Copyright 2026 GitHub.
+The full license is retained in the workflow header and in
+LICENSES/GitHubDocs-MIT.txt.
+Source:
 https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment
-Upstream license:
+License:
 https://github.com/github/docs/blob/main/LICENSE-CODE
-Verified upstream LICENSE-CODE Git blob:
-6bc46813523b6b375bd5c31e2b8c2d5a6a4f55e9 (2026-12-06).
-MoonBit setup commands were customized for this project. The protocol library
-remains under Apache-2.0; the workflow's MIT notice is a separate requirement.
 
-Design reference: RFC 3507, Internet Content Adaptation Protocol (ICAP).
+Protocol specification:
+RFC 3507, Internet Content Adaptation Protocol (ICAP).
 https://www.rfc-editor.org/rfc/rfc3507.html
-No existing ICAP implementation is ported or copied.
 
-c-icap is used as an independently installed, external interoperability test
-service. Its implementation is not copied, linked or included in this package.
-Its own upstream and distribution-package copyright/license terms apply.
-The Python test host uses the Python standard library only.
+External interoperability test service:
+c-icap, https://c-icap.sourceforge.net/
+c-icap runs as a separately installed process under its upstream and
+distribution-package licenses.

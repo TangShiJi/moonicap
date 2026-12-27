@@ -51,8 +51,8 @@ moon check --target all --deny-warn
 moon run --target native verify
 ```
 
-应看到 `Preview abc -> 100 Continue -> suffix def -> 204 Unchanged`。断言同时验证预览是前三字节、续传只包含剩余字节、最终结果为未修改，避免只看打印一行就判断协议成功。
+应看到 `Preview abc -> 100 Continue -> suffix def -> 204 Unchanged`。断言验证预览为前三字节、续传仅包含剩余字节，最终结果为未修改。
 
-本示例不访问服务器，读回调明确提供两条模拟响应；写回调收集实际编码字节。真实接入时由宿主建立 TCP/TLS、设置超时，将 write 回调写入连接，将 read 回调读取的原始 Bytes 返回，连接失败应返回 Err。`Unchanged` 仅表示服务未修改内容，不能解释成文件安全。
+本示例使用预设响应，写回调收集编码字节。接入服务时，由宿主建立 TCP/TLS 并设置超时，将 write 回调写入连接，将 read 回调读取的原始 Bytes 返回，连接失败返回 Err。`Unchanged` 表示保留原始内容。
 
-实际外部服务验证由仓库 CI 安装 c-icap 并运行九个 TCP 场景；详见 [发布与安装记录](RELEASE_EVIDENCE.md)。更改后的 HTTP 响应、服务能力到期与错误处理示例见仓库 examples/proxy_response、examples/service_options 和标准复核测试。
+HTTP 响应适配和服务能力协商示例位于 [examples/proxy_response](../examples/proxy_response/main.mbt) 和 [examples/service_options](../examples/service_options/main.mbt)。c-icap TCP 集成命令见 [测试说明](TESTING.md)。

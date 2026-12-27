@@ -1,15 +1,11 @@
-"""Guard the exact retained GitHub Docs license and per-file distribution notice.
-
-This checks a known third-party copy, not a general copyright clearance tool.
-"""
+"""Verify the retained GitHub Docs MIT license and workflow notice."""
 import hashlib
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 license_path = root / 'LICENSES/GitHubDocs-MIT.txt'
 payload = license_path.read_bytes().replace(b'\r\n', b'\n')
-# GitHub Docs LICENSE-CODE blob verified on 2026-12-06. Pin the actual notice
-# rather than silently substituting a generic MIT text without attribution.
+# Pin the GitHub Docs LICENSE-CODE blob verified on 2026-12-06.
 blob = b'blob ' + str(len(payload)).encode() + b'\0' + payload
 assert hashlib.sha1(blob).hexdigest() == '6bc46813523b6b375bd5c31e2b8c2d5a6a4f55e9', 'upstream license copy changed; re-audit its provenance'
 license_text = payload.decode('utf-8').splitlines()

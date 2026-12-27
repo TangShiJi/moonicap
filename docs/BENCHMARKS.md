@@ -1,13 +1,26 @@
-# 可复现的性能基线
+# 性能测量
 
-2026-12-02，Windows x64、MoonBit native Release。benchmarks/codec 先生成一个含 HTTP 请求头和二进制正文的 REQMOD 消息，再完整解码 100000 次，累加 consumed 防止空循环；此基线包括进程启动，不包括构建，不代表大文件或网络吞吐。
+`benchmarks/codec` 生成一条含 HTTP 请求头和二进制正文的 REQMOD 消息，解码 100000 次并累加 consumed。输出 `decoded bytes=13700000`。
 
-`moon build --target native --release benchmarks/codec` 后运行生成的 codec.exe，由操作系统 Stopwatch 计时。按最终发布源码 `911f6f5` 重新构建后，五次墙钟耗时 2183.73、1672.41、1663.79、1658.24、1668.84 ms，中位数 1668.84 ms，约 59922 次解码/秒。保留首次慢样本；没有做跨语言或同机同数据的参考实现性能比较，因此不宣称更快。
+## 构建与运行
 
-内存和时间的后续优化目标是消除增量缓冲的重复解析、减少字段复制；优化必须维持拆分输入、二进制与反例回归，不靠放宽协议检查取得速度。
+```sh
+moon build --target native --release benchmarks/codec
+moon run --target native --release benchmarks/codec
+```
 
-## 0.1.4 / rc3 重新测量（2026-12-27）
+测量时先构建，再直接执行构建产物，记录五次进程墙钟耗时并取中位数。Windows PowerShell 示例：
 
-在当前 Windows x64 环境，使用 moonc 1.0.0-rc3 构建同一 benchmarks/codec。五次 100000 次解码的进程墙钟耗时为 2555.55、2133.26、2099.72、1993.07、1916.86 ms，中位数 2099.72 ms；每次输出 `decoded bytes=13700000`。原始记录见 evidence/benchmark-review-0.1.4.json。
+```powershell
+1..5 | ForEach-Object {
+  $timer = [System.Diagnostics.Stopwatch]::StartNew()
+  & .\_build\native\release\build\benchmarks\codec\codec.exe
+  if ($LASTEXITCODE -ne 0) { throw 'benchmark failed' }
+  $timer.Stop()
+  $timer.Elapsed.TotalMilliseconds
+}
+```
 
-这是新版本、新工具链下的复现记录，不与旧工具链结果或不同领域的 abc2midi 吞吐直接比较，也不据此声称性能提高。计时不含构建，包含启动，不测网络、大文件或增量分片复杂度。
+记录操作系统、处理器、`moon version --all`、构建模式及输入规模。每次测量包含进程启动和解码循环，构建在计时前完成。该基准衡量内存中的完整小报文解码；网络传输、大文件和增量分片可单独设置负载测量。
+
+修改编解码器后，先运行 [核心路径测试](TESTING.md)，再用相同环境与负载测量。

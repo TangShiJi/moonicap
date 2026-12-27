@@ -1,7 +1,6 @@
 """TCP host; all ICAP state transitions and emitted bytes come from ClientSession.
 
-The small test transcript is replayed in a CLI subprocess after each socket read.
-This is a bounded test adapter, not a production large-file transport.
+The bounded test transcript is replayed in a CLI subprocess after each socket read.
 """
 import argparse
 import base64
